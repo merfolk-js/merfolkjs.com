@@ -78,15 +78,16 @@ describe('the home page', () => {
   it('puts packages and starters in their own sections', () => {
     const section = (id: string) =>
       home.match(new RegExp(`<section[^>]*id="${id}"[\\s\\S]*?</section>`))?.[0] ?? '';
-    const names = (html: string) =>
-      [...html.matchAll(/<li class="card"[\s\S]*?<h3>([\s\S]*?)<\/h3>/g)].map(([, h3]) =>
-        (h3 ?? '').replace(/<[^>]*>|\s+/g, ''),
+    // Each card's repository link, in order: the only github.com link in a card.
+    const repos = (html: string) =>
+      [...html.matchAll(/<li class="card"[\s\S]*?href="(https:\/\/github\.com\/[^"]+)"/g)].map(
+        ([, href]) => href,
       );
-    expect(names(section('packages'))).toEqual(
-      projects.filter(({ kind }) => kind === 'package').map(({ name }) => name),
+    expect(repos(section('packages'))).toEqual(
+      projects.filter(({ kind }) => kind === 'package').map(({ repo }) => repo),
     );
-    expect(names(section('starters'))).toEqual(
-      projects.filter(({ kind }) => kind === 'starter').map(({ name }) => name),
+    expect(repos(section('starters'))).toEqual(
+      projects.filter(({ kind }) => kind === 'starter').map(({ repo }) => repo),
     );
   });
 
