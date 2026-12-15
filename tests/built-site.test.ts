@@ -122,7 +122,25 @@ describe('the home page', () => {
     expect(header).toMatch(/<button [^>]*aria-pressed="false"/);
     // The toggle is set apart from the links by a rule drawn on its list item.
     expect(header).toMatch(/<li class="theme-item"[^>]*>\s*<button [^>]*data-theme-toggle/);
-    expect(count(header, /<svg [^>]*aria-hidden="true"/g)).toBe(5);
+    const links = header.match(/<nav class="header-links"[\s\S]*?<\/nav>/)?.[0] ?? '';
+    expect(count(links, /<svg [^>]*aria-hidden="true"/g)).toBe(5);
+  });
+
+  it('has a phone menu: a button opening a popover of the sections, llms.txt and the theme', () => {
+    const header = home.match(/<header[\s\S]*?<\/header>/)?.[0] ?? '';
+    expect(header).toMatch(
+      /<button [^>]*class="icon-link menu-button"[^>]*popovertarget="site-menu"/,
+    );
+    const menu = header.match(/<nav id="site-menu"[\s\S]*?<\/nav>/)?.[0] ?? '';
+    expect(menu).toMatch(/<nav id="site-menu"[^>]*\spopover[\s>=]/);
+    expect(menu).toMatch(/aria-label="Menu"/);
+    // Each section link points at a section on the home page.
+    const ids = new Set(attributes(home, 'id'));
+    const sections = attributes(menu, 'href').filter((href) => href.startsWith('/#'));
+    expect(sections).toEqual(['/#fit', '/#packages', '/#starters', '/#mermaid-lint']);
+    expect(sections.filter((href) => !ids.has(href.slice(2)))).toEqual([]);
+    expect(menu).toContain('href="/llms.txt"');
+    expect(menu).toMatch(/<button [^>]*data-theme-toggle/);
   });
 
   it('has an llms.txt button in the header, leading to /llms.txt', () => {
