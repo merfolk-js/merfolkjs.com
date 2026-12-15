@@ -1,9 +1,13 @@
 ---
 import { MermaidDiagram } from '@merfolk-js/astro-mermaid-kit/components';
 import BrandName from '../components/BrandName.astro';
+import ProjectCard from '../components/ProjectCard.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { projects } from '../projects';
 import { site } from '../site';
+
+const packages = projects.filter((project) => project.kind === 'package');
+const starters = projects.filter((project) => project.kind === 'starter');
 
 // How the projects fit together, drawn by astro-mermaid-kit, the way a site using it would.
 const family = `flowchart TD
@@ -27,7 +31,7 @@ const family = `flowchart TD
           Astro integration that turns fences into figures, and starters that wire it all up.
         </p>
         <div class="actions">
-          <a class="button primary" href="#projects">
+          <a class="button primary" href="#packages">
             See the projects
           </a>
           <a class="button secondary" href={site.github}>
@@ -49,37 +53,25 @@ const family = `flowchart TD
     <MermaidDiagram code={family} caption="The merfolk-js projects" />
   </section>
 
-  <section class="wrap section" id="projects" aria-labelledby="projects-title">
-    <h2 id="projects-title">Projects</h2>
+  <section class="wrap section" id="packages" aria-labelledby="packages-title">
+    <h2 id="packages-title">Packages</h2>
+    <p class="lede">Install these from npm and add them to a site you already have.</p>
     <ul class="cards">
-      {projects.map((project) => (
-        <li class="card">
-          <h3>
-            <BrandName name={project.name} />
-          </h3>
-          {project.pkg && <p class="pkg">{project.pkg}</p>}
-          <p>{project.summary}</p>
-          <ul class="card-links">
-            <li>
-              <a class="card-primary" href={project.home.href}>
-                {project.home.label}
-                <span class="visually-hidden">: {project.name}</span>
-              </a>
-            </li>
-            {project.pkg && (
-              <li>
-                <a href={`https://www.npmjs.com/package/${project.pkg}`}>
-                  npm<span class="visually-hidden">: {project.pkg}</span>
-                </a>
-              </li>
-            )}
-            <li>
-              <a href={project.repo}>
-                GitHub<span class="visually-hidden">: {project.name}</span>
-              </a>
-            </li>
-          </ul>
-        </li>
+      {packages.map((project) => (
+        <ProjectCard project={project} />
+      ))}
+    </ul>
+  </section>
+
+  <section class="wrap section" id="starters" aria-labelledby="starters-title">
+    <h2 id="starters-title">Starters</h2>
+    <p class="lede">
+      Templates for a new site, with astro-mermaid-kit and mermaid-lint already set up: diagrams
+      render, lint and format from the first commit.
+    </p>
+    <ul class="cards">
+      {starters.map((project) => (
+        <ProjectCard project={project} />
       ))}
     </ul>
   </section>

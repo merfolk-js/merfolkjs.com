@@ -2,6 +2,8 @@
 export interface Project {
   /** The name as written, hyphens included: BrandName draws each hyphen as an edge. */
   name: string;
+  /** A package to install, or a template to start a site from. Each kind has its own section. */
+  kind: 'package' | 'starter';
   /** The npm package, if it is published. */
   pkg?: string;
   summary: string;
@@ -13,6 +15,7 @@ export interface Project {
 export const projects: Project[] = [
   {
     name: 'mermaid-lightbox',
+    kind: 'package',
     pkg: '@merfolk-js/mermaid-lightbox',
     summary:
       'Click any rendered Mermaid diagram to open it full screen, then zoom and pan. Works on any page, with any framework.',
@@ -21,6 +24,7 @@ export const projects: Project[] = [
   },
   {
     name: 'astro-mermaid-kit',
+    kind: 'package',
     pkg: '@merfolk-js/astro-mermaid-kit',
     summary:
       'An Astro integration that turns mermaid fences into captioned figures, in light and dark, with the lightbox built in.',
@@ -29,6 +33,7 @@ export const projects: Project[] = [
   },
   {
     name: 'astro-mermaid-starter',
+    kind: 'starter',
     summary:
       'An Astro template for content sites with many diagrams, with rendering, linting and formatting wired in.',
     home: { href: 'https://astro-starter.merfolkjs.com/', label: 'See the demo' },
@@ -36,6 +41,7 @@ export const projects: Project[] = [
   },
   {
     name: 'starlight-mermaid-starter',
+    kind: 'starter',
     summary:
       'The same setup for a Starlight docs site: diagrams that render, lint and format out of the box.',
     home: { href: 'https://starlight-starter.merfolkjs.com/', label: 'See the demo' },

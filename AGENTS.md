@@ -6,13 +6,15 @@ Guidance for AI agents and contributors working in this repository.
 
 The merfolk-js homepage, <https://merfolkjs.com>: one Astro page (plus a 404 page) with a pitch,
 a diagram of how the projects fit, a card per project and a footer. It is a plain Astro site, not
-Starlight, and adds no client JavaScript beyond astro-mermaid-kit's runtime and the few lines in
-`BaseLayout.astro` that set `data-theme` from the system colour scheme for the kit.
+Starlight, and adds no client JavaScript beyond astro-mermaid-kit's runtime and one inline script
+in `BaseLayout.astro`: the theme. It sets `data-theme` on `<html>` from the header's toggle (kept
+in `localStorage`) or else the system setting; `tokens.css` and the kit's `darkSelector` read it.
 
 ## Layout
 
 - `src/pages/index.astro`: the home page and its diagram (`<MermaidDiagram>`).
-- `src/projects.ts`: the project cards. Add or change a project here.
+- `src/projects.ts`: the project cards. Add or change a project here; `kind` puts it under Packages or Starters.
+- `src/components/ProjectCard.astro`: one card. `Icon.astro`: an inlined Iconify icon (Simple Icons for logos, Lucide for UI).
 - `src/site.ts`: the site's name, description, links and share image.
 - `src/layouts/BaseLayout.astro`: `<head>` (meta, Open Graph, Twitter, favicons), header, footer.
 - `src/components/BrandName.astro`: a project name in Fredoka 600 with hyphens drawn as edges.
