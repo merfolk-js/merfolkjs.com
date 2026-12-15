@@ -119,16 +119,8 @@ h3 {
 }
 .site-header ul {
   display: flex;
-  gap: 1.25rem;
-}
-.site-header nav a {
-  color: var(--mf-ink);
-  font-weight: 600;
-  text-decoration: none;
-}
-.site-header nav a:hover {
-  color: var(--mf-teal-text);
-  text-decoration: underline;
+  align-items: center;
+  gap: 0.25rem;
 }
 
 /* Hero, after mermaidlint.com's: display type, a dotted sheet behind, the drawing on the right. */
@@ -326,4 +318,45 @@ h3 {
   display: flex;
   flex-wrap: wrap;
   gap: 0.5rem 1.25rem;
+}
+
+/* Header icons and the theme toggle */
+.icon-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: none;
+  color: var(--mf-ink);
+  cursor: pointer;
+}
+.site-header nav .icon-link:hover {
+  background: var(--mf-surface);
+  color: var(--mf-teal-text);
+}
+
+/* One logo and one toggle icon per theme, picked by data-theme, which the toggle sets. */
+.logo .logo-dark,
+.when-dark {
+  display: none;
+}
+[data-theme='dark'] .logo .logo-light,
+[data-theme='dark'] .when-light {
+  display: none;
+}
+[data-theme='dark'] .logo .logo-dark,
+[data-theme='dark'] .when-dark {
+  display: block;
+}
+
+/* Native controls and scrollbars follow the toggle, not only the system. */
+[data-theme='light'] {
+  color-scheme: light;
+}
+[data-theme='dark'] {
+  color-scheme: dark;
 }

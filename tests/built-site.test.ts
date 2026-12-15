@@ -75,6 +75,22 @@ describe('the diagram', () => {
 });
 
 describe('the home page', () => {
+  it('puts packages and starters in their own sections', () => {
+    const section = (id: string) =>
+      home.match(new RegExp(`<section[^>]*id="${id}"[\\s\\S]*?</section>`))?.[0] ?? '';
+    // Each card's repository link, in order: the only github.com link in a card.
+    const repos = (html: string) =>
+      [...html.matchAll(/<li class="card"[\s\S]*?href="(https:\/\/github\.com\/[^"]+)"/g)].map(
+        ([, href]) => href,
+      );
+    expect(repos(section('packages'))).toEqual(
+      projects.filter(({ kind }) => kind === 'package').map(({ repo }) => repo),
+    );
+    expect(repos(section('starters'))).toEqual(
+      projects.filter(({ kind }) => kind === 'starter').map(({ repo }) => repo),
+    );
+  });
+
   it('has one card per project, linking to its docs or demo and its repository', () => {
     const hrefs = new Set(attributes(home, 'href'));
     expect(count(home, /<li class="card"/g)).toBe(projects.length);
@@ -92,6 +108,24 @@ describe('the home page', () => {
     expect(hrefs).toContain('https://github.com/merfolk-js');
   });
 
+  it('has GitHub and npm icon links and a theme toggle in the header, each labelled', () => {
+    const header = home.match(/<header[\s\S]*?<\/header>/)?.[0] ?? '';
+    expect(header).toMatch(
+      /<a [^>]*href="https:\/\/github\.com\/merfolk-js"[^>]*aria-label="[^"]+"/,
+    );
+    expect(header).toMatch(
+      /<a [^>]*href="https:\/\/www\.npmjs\.com\/org\/merfolk-js"[^>]*aria-label="[^"]+"/,
+    );
+    expect(header).toMatch(/<button [^>]*data-theme-toggle[^>]*>/);
+    expect(header).toMatch(/<button [^>]*aria-label="Dark mode"/);
+    expect(header).toMatch(/<button [^>]*aria-pressed="false"/);
+    expect(count(header, /<svg [^>]*aria-hidden="true"/g)).toBe(4);
+  });
+
+  it('publishes no email address', () => {
+    for (const page of pages) expect(read(page)).not.toMatch(/mailto:|@[a-z0-9-]+\.[a-z]{2,}\b/i);
+  });
+
   it('has one h1, a main landmark and a skip link to it', () => {
     expect(count(home, /<h1[\s>]/g)).toBe(1);
     expect(home).toContain('<main id="main"');
@@ -104,7 +138,7 @@ describe('the home page', () => {
     expect(imgs.filter((img) => !/\salt="/.test(img))).toEqual([]);
   });
 
-  it('adds no script of its own beyond the theme sync', () => {
+  it('adds no script of its own beyond the theme script', () => {
     // The kit's runtime is a module script with a src; the only inline one is BaseLayout's.
     const inline = (home.match(/<script(?![^>]*\ssrc=)[^>]*>[\s\S]*?<\/script>/g) ?? []).filter(
       (script) => !/type="application\/json"/.test(script),

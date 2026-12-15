@@ -1,0 +1,38 @@
+---
+import type { Project } from '../projects';
+import BrandName from './BrandName.astro';
+
+interface Props {
+  project: Project;
+}
+
+const { project } = Astro.props;
+---
+
+<li class="card">
+  <h3>
+    <BrandName name={project.name} />
+  </h3>
+  {project.pkg && <p class="pkg">{project.pkg}</p>}
+  <p>{project.summary}</p>
+  <ul class="card-links">
+    <li>
+      <a class="card-primary" href={project.home.href}>
+        {project.home.label}
+        <span class="visually-hidden">: {project.name}</span>
+      </a>
+    </li>
+    {project.pkg && (
+      <li>
+        <a href={`https://www.npmjs.com/package/${project.pkg}`}>
+          npm<span class="visually-hidden">: {project.pkg}</span>
+        </a>
+      </li>
+    )}
+    <li>
+      <a href={project.repo}>
+        GitHub<span class="visually-hidden">: {project.name}</span>
+      </a>
+    </li>
+  </ul>
+</li>
