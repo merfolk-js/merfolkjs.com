@@ -1,0 +1,44 @@
+/** One card on the home page. */
+export interface Project {
+  /** The name as written, hyphens included: BrandName draws each hyphen as an edge. */
+  name: string;
+  /** The npm package, if it is published. */
+  pkg?: string;
+  summary: string;
+  /** Where the card links: the project's docs or demo. */
+  home: { href: string; label: string };
+  repo: string;
+}
+
+export const projects: Project[] = [
+  {
+    name: 'mermaid-lightbox',
+    pkg: '@merfolk-js/mermaid-lightbox',
+    summary:
+      'Click any rendered Mermaid diagram to open it full screen, then zoom and pan. Works on any page, with any framework.',
+    home: { href: 'https://mermaid-lightbox.merfolkjs.com/', label: 'Try the demo' },
+    repo: 'https://github.com/merfolk-js/mermaid-lightbox',
+  },
+  {
+    name: 'astro-mermaid-kit',
+    pkg: '@merfolk-js/astro-mermaid-kit',
+    summary:
+      'An Astro integration that turns mermaid fences into captioned figures, in light and dark, with the lightbox built in.',
+    home: { href: 'https://astro.merfolkjs.com/', label: 'Read the docs' },
+    repo: 'https://github.com/merfolk-js/astro-mermaid-kit',
+  },
+  {
+    name: 'astro-mermaid-starter',
+    summary:
+      'An Astro template for content sites with many diagrams, with rendering, linting and formatting wired in.',
+    home: { href: 'https://astro-starter.merfolkjs.com/', label: 'See the demo' },
+    repo: 'https://github.com/merfolk-js/astro-mermaid-starter',
+  },
+  {
+    name: 'starlight-mermaid-starter',
+    summary:
+      'The same setup for a Starlight docs site: diagrams that render, lint and format out of the box.',
+    home: { href: 'https://starlight-starter.merfolkjs.com/', label: 'See the demo' },
+    repo: 'https://github.com/merfolk-js/starlight-mermaid-starter',
+  },
+];

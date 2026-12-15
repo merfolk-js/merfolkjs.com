@@ -1,0 +1,54 @@
+# AGENTS.md
+
+Guidance for AI agents and contributors working in this repository.
+
+## What this is
+
+The merfolk-js homepage, <https://merfolkjs.com>: one Astro page (plus a 404 page) with a pitch,
+a diagram of how the projects fit, a card per project and a footer. It is a plain Astro site, not
+Starlight, and adds no client JavaScript beyond astro-mermaid-kit's runtime and the few lines in
+`BaseLayout.astro` that set `data-theme` from the system colour scheme for the kit.
+
+## Layout
+
+- `src/pages/index.astro`: the home page and its diagram (`<MermaidDiagram>`).
+- `src/projects.ts`: the project cards. Add or change a project here.
+- `src/site.ts`: the site's name, description, links and share image.
+- `src/layouts/BaseLayout.astro`: `<head>` (meta, Open Graph, Twitter, favicons), header, footer.
+- `src/components/BrandName.astro`: a project name in Fredoka 600 with hyphens drawn as edges.
+- `src/styles/tokens.css`: copied unchanged from merfolk-js/brand. `global.css`: the page styles.
+- `public/`: the brand's favicon set, lockups, mark and dark share card (`og-card.png`), copied
+  from merfolk-js/brand, and `robots.txt`.
+- `tests/built-site.test.ts`: Vitest checks on `dist/`: internal links resolve, the diagram is
+  built, meta tags, sitemap and robots.txt.
+- `wrangler.jsonc`: the Cloudflare Worker that serves `dist/` as static assets.
+
+## Commands
+
+Node 26 (`.node-version`) and pnpm 10.
+
+| Command       | Purpose                                         |
+| ------------- | ----------------------------------------------- |
+| `pnpm dev`    | Dev server.                                     |
+| `pnpm build`  | Build to `dist/`.                               |
+| `pnpm format` | Prettier.                                       |
+| `pnpm lint`   | ESLint and Stylelint.                           |
+| `pnpm check`  | `astro check` (types).                          |
+| `pnpm test`   | Tests against `dist/`; run `pnpm build` first.  |
+| `pnpm verify` | Everything CI runs. Run it before opening a PR. |
+
+## Conventions
+
+- `main` is guarded by the "Default branch" ruleset: a pull request, squash merge only, and the
+  `ci` check passed and up to date. Workers Builds deploys every push to `main`, so that check is
+  what keeps a failing change off the site.
+- Use the brand's files as they are. To update them, copy them again from merfolk-js/brand.
+- Text colours are the `--mf-*-text` tokens and `--mf-ink`/`--mf-muted`; the plain logo colours
+  are for shapes only.
+- Keep `compressHTML: true` in `astro.config.ts`: Astro 7's default joins words in `.astro` prose.
+
+## Deploying
+
+Cloudflare Workers Builds builds and deploys each push to `main`. Setup, domains and the check to
+run after a merge are in [docs/deploying.md](docs/deploying.md) ("After merging"). Confirm the
+deploy after every merge before calling the work done.

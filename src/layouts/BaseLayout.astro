@@ -1,0 +1,122 @@
+---
+import '@fontsource/fredoka/latin-600.css';
+import '../styles/tokens.css';
+import '../styles/global.css';
+import { site } from '../site';
+
+interface Props {
+  title?: string;
+  description?: string;
+  /** Leave the page out of search results, as the 404 page is. */
+  noindex?: boolean;
+}
+
+const { title = site.title, description = site.description, noindex = false } = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site).href;
+const ogImage = new URL(site.ogImage.path, Astro.site).href;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#14161f" media="(prefers-color-scheme: dark)" />
+
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content={String(site.ogImage.width)} />
+    <meta property="og:image:height" content={String(site.ogImage.height)} />
+    <meta property="og:image:alt" content={site.ogImage.alt} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+    <meta name="twitter:image:alt" content={site.ogImage.alt} />
+
+    {/*
+      astro-mermaid-kit draws diagrams in the dark palette when <html> matches its darkSelector,
+      and has no mode that follows the system setting by itself. This sets data-theme from it, before
+      first paint, and keeps it in step. It is the only script the site adds; the kit adds its own.
+    */}
+    <script is:inline>
+      (() => {
+        const dark = matchMedia('(prefers-color-scheme: dark)');
+        const apply = () => {
+          document.documentElement.dataset.theme = dark.matches ? 'dark' : 'light';
+        };
+        apply();
+        dark.addEventListener('change', apply);
+      })();
+    </script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">
+      Skip to content
+    </a>
+    <header class="site-header">
+      <div class="wrap header-row">
+        <a class="logo" href="/" aria-label="merfolk-js home">
+          <picture>
+            <source srcset="/lockup-horizontal-on-dark.svg" media="(prefers-color-scheme: dark)" />
+            <img src="/lockup-horizontal-on-light.svg" alt="" width="152" height="36" />
+          </picture>
+        </a>
+        <nav aria-label="Elsewhere">
+          <ul>
+            <li>
+              <a href={site.github}>GitHub</a>
+            </li>
+            <li>
+              <a href={site.npm}>npm</a>
+            </li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+    <main id="main">
+      <slot />
+    </main>
+    <footer class="site-footer">
+      <div class="wrap footer-row">
+        <div class="footer-about">
+          <img src="/mark.svg" alt="" width="32" height="32" />
+          <p>
+            merfolk-js is open source, under the MIT licence. It is not affiliated with Mermaid or
+            Mermaid Chart.
+          </p>
+        </div>
+        <ul class="footer-links">
+          <li>
+            <a href={site.github}>GitHub</a>
+          </li>
+          <li>
+            <a href={site.npm}>npm</a>
+          </li>
+          <li>
+            <a href={`mailto:${site.email}`}>{site.email}</a>
+          </li>
+          <li>
+            <a href="https://github.com/merfolk-js/merfolkjs.com">Site source</a>
+          </li>
+        </ul>
+      </div>
+    </footer>
+  </body>
+</html>
