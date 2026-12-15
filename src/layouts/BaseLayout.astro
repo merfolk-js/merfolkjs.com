@@ -14,6 +14,21 @@ interface Props {
 
 const { title = site.title, description = site.description, noindex = false } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
+// The phone menu's links: the home page's sections, from any page (the 404 page too).
+const sections = [
+  { href: '/#fit', label: 'How the pieces fit' },
+  { href: '/#packages', label: 'Packages' },
+  { href: '/#starters', label: 'Starters' },
+  { href: '/#mermaid-lint', label: 'mermaid-lint' },
+];
+// "Astro, Mermaid, … and mermaid-lightbox.", each name a link. The full stop is a part of its own:
+// written after the list in the markup, Prettier would put it on its own line, which adds a space.
+const builtWith = [
+  ...new Intl.ListFormat('en-GB', { type: 'conjunction' }).formatToParts(
+    site.builtWith.map(({ name }) => name),
+  ),
+  { type: 'literal', value: '.' },
+];
 const ogImage = new URL(site.ogImage.path, Astro.site).href;
 ---
 
@@ -55,7 +70,8 @@ const ogImage = new URL(site.ogImage.path, Astro.site).href;
       The theme: the reader's choice from the toggle, kept in localStorage, or else the system
       setting, followed as it changes. It sets data-theme on <html> before first paint, which
       tokens.css reads for the page colours and astro-mermaid-kit's darkSelector for the diagrams.
-      This and the kit's runtime are the only scripts on the page.
+      It also closes the phone menu when one of its links is followed. This and the kit's runtime
+      are the only scripts on the page.
     */}
     <script is:inline>
       (() => {
@@ -80,9 +96,14 @@ const ogImage = new URL(site.ogImage.path, Astro.site).href;
         system.addEventListener('change', apply);
         document.addEventListener('DOMContentLoaded', apply);
         document.addEventListener('click', (event) => {
-          if (!(event.target instanceof Element) || !event.target.closest('[data-theme-toggle]')) {
+          if (!(event.target instanceof Element)) return;
+          // The phone menu opens and closes with the popover API, with no script, except that
+          // following one of its links to a section of the page does not close it: this does.
+          if (event.target.closest('#site-menu a')) {
+            document.getElementById('site-menu')?.hidePopover();
             return;
           }
+          if (!event.target.closest('[data-theme-toggle]')) return;
           const next = root.dataset.theme === 'dark' ? 'light' : 'dark';
           // A choice that matches the system clears the stored one, so the page follows the
           // system again from then on.
@@ -120,8 +141,21 @@ const ogImage = new URL(site.ogImage.path, Astro.site).href;
             height="36"
           />
         </a>
-        <nav aria-label="Elsewhere">
+        <nav class="header-links" aria-label="Elsewhere">
           <ul>
+            {/*
+              The llms.txt button, as on starlight-mermaid-starter and mermaidlint.com's docs: the
+              site in plain text for AI tools. The icon is a page with a folded corner and lines
+              of text, with a sparkle where its lower right corner would be.
+            */}
+            <li>
+              <a class="llms-link" href="/llms.txt" title="Read this site from an AI tool">
+                <svg viewBox="3 2 20.5 21.5" aria-hidden="true" focusable="false">
+                  <path d="M12 21H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h8l5 5v4M14 3v4a1 1 0 0 0 1 1h4M8 9h1.5M8 13h6M8 17h2.5M18 13.5q.6 3.9 4.5 4.5-3.9.6-4.5 4.5-.6-3.9-4.5-4.5 3.9-.6 4.5-4.5z"></path>
+                </svg>
+                llms.txt
+              </a>
+            </li>
             <li>
               <a class="icon-link" href={site.github} aria-label="merfolk-js on GitHub">
                 <Icon set="simple" name="github" />
@@ -132,7 +166,8 @@ const ogImage = new URL(site.ogImage.path, Astro.site).href;
                 <Icon set="simple" name="npm" />
               </a>
             </li>
-            <li>
+            {/* A setting, not a link: a rule sets it apart from the links before it. */}
+            <li class="theme-item">
               <button
                 class="icon-link theme-toggle"
                 type="button"
@@ -145,6 +180,44 @@ const ogImage = new URL(site.ogImage.path, Astro.site).href;
               </button>
             </li>
           </ul>
+        </nav>
+        {/*
+          On a phone, after mermaidlint.com's docs site: the links above give way to a menu
+          button, which opens a pane of the home page's sections with the llms.txt button and the
+          theme switch pinned to its bottom. GitHub and npm stay in the footer. The pane opens and
+          closes with the popover API.
+        */}
+        <button class="icon-link menu-button" type="button" popovertarget="site-menu">
+          <Icon set="lucide" name="menu" class="open-menu" />
+          <Icon set="lucide" name="x" class="close-menu" />
+          <span class="visually-hidden">Menu</span>
+        </button>
+        <nav id="site-menu" class="menu-pane" popover aria-label="Menu">
+          <ul class="menu-sections">
+            {sections.map(({ href, label }) => (
+              <li>
+                <a href={href}>{label}</a>
+              </li>
+            ))}
+          </ul>
+          <div class="menu-bottom">
+            <a class="llms-link" href="/llms.txt" title="Read this site from an AI tool">
+              <svg viewBox="3 2 20.5 21.5" aria-hidden="true" focusable="false">
+                <path d="M12 21H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h8l5 5v4M14 3v4a1 1 0 0 0 1 1h4M8 9h1.5M8 13h6M8 17h2.5M18 13.5q.6 3.9 4.5 4.5-3.9.6-4.5 4.5-.6-3.9-4.5-4.5 3.9-.6 4.5-4.5z"></path>
+              </svg>
+              llms.txt
+            </a>
+            <button
+              class="icon-link theme-toggle"
+              type="button"
+              data-theme-toggle
+              aria-pressed="false"
+              aria-label="Dark mode"
+            >
+              <Icon set="lucide" name="moon" class="when-light" />
+              <Icon set="lucide" name="sun" class="when-dark" />
+            </button>
+          </div>
         </nav>
       </div>
     </header>
@@ -171,6 +244,16 @@ const ogImage = new URL(site.ogImage.path, Astro.site).href;
             <a href="https://github.com/merfolk-js/merfolkjs.com">Site source</a>
           </li>
         </ul>
+        <p class="built-with">
+          Built with{' '}
+          {builtWith.map(({ type, value }) =>
+            type === 'element' ? (
+              <a href={site.builtWith.find(({ name }) => name === value)?.href}>{value}</a>
+            ) : (
+              value
+            ),
+          )}
+        </p>
       </div>
     </footer>
   </body>

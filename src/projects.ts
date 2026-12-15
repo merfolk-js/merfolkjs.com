@@ -10,6 +10,8 @@ export interface Project {
   /** Where the card links: the project's docs or demo. */
   home: { href: string; label: string };
   repo: string;
+  /** The project site's own llms.txt, if it has one. Listed in this site's llms.txt. */
+  llms?: string;
 }
 
 export const projects: Project[] = [
@@ -46,5 +48,6 @@ export const projects: Project[] = [
       'The same setup for a Starlight docs site: diagrams that render, lint and format out of the box.',
     home: { href: 'https://starlight-starter.merfolkjs.com/', label: 'See the demo' },
     repo: 'https://github.com/merfolk-js/starlight-mermaid-starter',
+    llms: 'https://starlight-starter.merfolkjs.com/llms.txt',
   },
 ];

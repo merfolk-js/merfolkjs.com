@@ -3,6 +3,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
 import { projects } from '../src/projects';
+import { site } from '../src/site';
 
 const dist = fileURLToPath(new URL('../dist/', import.meta.url));
 const read = (file: string) => fs.readFileSync(path.join(dist, file), 'utf8');
@@ -119,7 +120,43 @@ describe('the home page', () => {
     expect(header).toMatch(/<button [^>]*data-theme-toggle[^>]*>/);
     expect(header).toMatch(/<button [^>]*aria-label="Dark mode"/);
     expect(header).toMatch(/<button [^>]*aria-pressed="false"/);
-    expect(count(header, /<svg [^>]*aria-hidden="true"/g)).toBe(4);
+    // The toggle is set apart from the links by a rule drawn on its list item.
+    expect(header).toMatch(/<li class="theme-item"[^>]*>\s*<button [^>]*data-theme-toggle/);
+    const links = header.match(/<nav class="header-links"[\s\S]*?<\/nav>/)?.[0] ?? '';
+    expect(count(links, /<svg [^>]*aria-hidden="true"/g)).toBe(5);
+  });
+
+  it('has a phone menu: a button opening a popover of the sections, llms.txt and the theme', () => {
+    const header = home.match(/<header[\s\S]*?<\/header>/)?.[0] ?? '';
+    expect(header).toMatch(
+      /<button [^>]*class="icon-link menu-button"[^>]*popovertarget="site-menu"/,
+    );
+    const menu = header.match(/<nav id="site-menu"[\s\S]*?<\/nav>/)?.[0] ?? '';
+    expect(menu).toMatch(/<nav id="site-menu"[^>]*\spopover[\s>=]/);
+    expect(menu).toMatch(/aria-label="Menu"/);
+    // Each section link points at a section on the home page.
+    const ids = new Set(attributes(home, 'id'));
+    const sections = attributes(menu, 'href').filter((href) => href.startsWith('/#'));
+    expect(sections).toEqual(['/#fit', '/#packages', '/#starters', '/#mermaid-lint']);
+    expect(sections.filter((href) => !ids.has(href.slice(2)))).toEqual([]);
+    expect(menu).toContain('href="/llms.txt"');
+    expect(menu).toMatch(/<button [^>]*data-theme-toggle/);
+  });
+
+  it('has an llms.txt button in the header, leading to /llms.txt', () => {
+    const header = home.match(/<header[\s\S]*?<\/header>/)?.[0] ?? '';
+    expect(header).toMatch(
+      /<a [^>]*class="llms-link"[^>]*href="\/llms\.txt"[^>]*>[\s\S]*?llms\.txt\s*<\/a>/,
+    );
+  });
+
+  it('credits what the site is built with in the footer, each linked', () => {
+    const footer = home.match(/<footer[\s\S]*?<\/footer>/)?.[0] ?? '';
+    const line = footer.match(/<p class="built-with"[\s\S]*?<\/p>/)?.[0] ?? '';
+    expect(line).toMatch(/Built with/);
+    expect(line).toMatch(/<\/a>\.\s*<\/p>/);
+    for (const { name, href } of site.builtWith)
+      expect(line).toContain(`<a href="${href}">${name}</a>`);
   });
 
   it('publishes no email address', () => {
@@ -179,6 +216,33 @@ describe('meta tags', () => {
     const notFound = read('404.html');
     expect(notFound).toContain('<meta name="robots" content="noindex"');
     expect(notFound).not.toContain('rel="canonical"');
+  });
+});
+
+describe('llms.txt', () => {
+  const llms = read('llms.txt');
+
+  it('opens with the site name and its description as a quote', () => {
+    expect(llms.startsWith(`# ${site.name}\n\n> ${site.description}\n`)).toBe(true);
+  });
+
+  it('lists every project under its kind, with its home, source and npm package', () => {
+    const between = (from: string, to: string) =>
+      llms.slice(llms.indexOf(from), llms.indexOf(to, llms.indexOf(from)));
+    const packages = between('## Packages', '## Starters');
+    const starters = between('## Starters', '## Related');
+    for (const project of projects) {
+      const part = project.kind === 'package' ? packages : starters;
+      expect(part).toContain(`- [${project.name}](${project.home.href}): ${project.summary}`);
+      expect(part).toContain(`Source: ${project.repo}`);
+      if (project.pkg) expect(part).toContain(`npm: \`${project.pkg}\``);
+      if (project.llms) expect(part).toContain(`llms.txt: ${project.llms}`);
+    }
+  });
+
+  it('links mermaid-lint and its own llms.txt', () => {
+    expect(llms).toContain(`- [mermaid-lint](${site.mermaidLint.href})`);
+    expect(llms).toContain(`llms.txt: ${site.mermaidLint.llms}`);
   });
 });
 

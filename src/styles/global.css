@@ -190,9 +190,6 @@ h3 {
   border-color: var(--mf-ink);
   color: var(--mf-ink);
 }
-.hero-mark {
-  width: min(40%, 10rem);
-}
 @media (prefers-reduced-motion: no-preference) {
   .button {
     transition:
@@ -214,10 +211,6 @@ h3 {
   }
   .actions {
     justify-content: flex-start;
-  }
-  .hero-mark {
-    width: min(100%, 20rem);
-    justify-self: center;
   }
 }
 
@@ -320,6 +313,54 @@ h3 {
   gap: 0.5rem 1.25rem;
 }
 
+/* The footer's "Built with" line, on a row of its own under the rest. */
+.built-with {
+  flex-basis: 100%;
+  margin: 0;
+  padding-top: 1rem;
+  border-top: 1px solid var(--mf-line);
+  text-wrap: balance;
+}
+.built-with a {
+  color: inherit;
+  white-space: nowrap;
+  text-decoration-color: color-mix(in srgb, currentcolor 45%, transparent);
+  text-underline-offset: 0.2em;
+}
+.built-with a:hover {
+  color: var(--mf-teal-text);
+  text-decoration-color: currentcolor;
+}
+
+/* The header's llms.txt button: a pill, after starlight-mermaid-starter's. */
+.llms-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin-inline-end: 0.25rem;
+  padding: 0.35rem 0.75rem;
+  border-radius: 0.5rem;
+  background: var(--mf-surface);
+  color: var(--mf-ink);
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1.4;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.llms-link:hover {
+  background: var(--mf-line);
+  color: var(--mf-ink);
+}
+.llms-link svg {
+  height: 0.95rem;
+  fill: none;
+  stroke: var(--mf-teal-text);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
 /* Header icons and the theme toggle */
 .icon-link {
   display: inline-flex;
@@ -337,6 +378,111 @@ h3 {
 .site-header nav .icon-link:hover {
   background: var(--mf-surface);
   color: var(--mf-teal-text);
+}
+
+/* The theme toggle, after a short vertical rule that separates it from the links. */
+.theme-item {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-inline-start: 0.5rem;
+}
+.theme-item::before {
+  content: '';
+  width: 1px;
+  height: 1.5rem;
+  background: var(--mf-line);
+}
+
+/* The phone menu, after mermaidlint.com's docs site. Below 50rem the header's links give way to
+   a menu button, the header sticks to the top so the button is always in reach, and the button
+   opens a pane under it: the home page's sections, then a row pinned to its bottom with the
+   llms.txt button and the theme switch. From 50rem the header is as it was and neither shows. */
+.menu-button,
+.menu-pane {
+  display: none;
+}
+@media (max-width: 49.99rem) {
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 5;
+    background: var(--mf-bg);
+  }
+  /* Room for the sticky header when a link jumps to a section. */
+  [id] {
+    scroll-margin-top: 5.5rem;
+  }
+  .header-links {
+    display: none;
+  }
+  .menu-button {
+    display: inline-flex;
+  }
+  .menu-button:hover,
+  .menu-button:has(+ .menu-pane:popover-open) {
+    background: var(--mf-surface);
+  }
+  .menu-button:has(+ .menu-pane:popover-open) .open-menu,
+  .menu-button:not(:has(+ .menu-pane:popover-open)) .close-menu {
+    display: none;
+  }
+  .menu-pane:popover-open {
+    position: fixed;
+    /* Under the header: its 4.5rem row and 1px border. */
+    inset: calc(4.5rem + 1px) 0 0;
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    height: auto;
+    max-height: none;
+    margin: 0;
+    padding: 0.5rem 1.25rem 0;
+    border: 0;
+    background: var(--mf-bg);
+    color: var(--mf-ink);
+    overflow-y: auto;
+  }
+  /* A column: the header's own lists are rows (.site-header ul). */
+  .site-header .menu-sections {
+    display: block;
+  }
+  .menu-sections a {
+    display: block;
+    padding-block: 0.85rem;
+    border-bottom: 1px solid var(--mf-line);
+    color: var(--mf-ink);
+    font-family: var(--font-display);
+    font-size: 1.375rem;
+    font-weight: 600;
+    text-decoration: none;
+  }
+  .menu-sections a:hover {
+    color: var(--mf-teal-text);
+  }
+  /* Pinned to the bottom, with room below for a phone's home bar. */
+  .menu-bottom {
+    position: sticky;
+    bottom: 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: auto;
+    padding-block: 0.75rem max(0.75rem, env(safe-area-inset-bottom));
+    border-top: 1px solid var(--mf-line);
+    background: var(--mf-bg);
+  }
+  .menu-bottom .llms-link {
+    margin: 0;
+  }
+  .menu-bottom .theme-toggle:hover {
+    background: var(--mf-surface);
+    color: var(--mf-teal-text);
+  }
+  /* Keep the page still behind an open menu. */
+  body:has(.menu-pane:popover-open) {
+    overflow: hidden;
+  }
 }
 
 /* One logo and one toggle icon per theme, picked by data-theme, which the toggle sets. */

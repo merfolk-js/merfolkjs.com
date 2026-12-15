@@ -4,19 +4,27 @@ Guidance for AI agents and contributors working in this repository.
 
 ## What this is
 
-The merfolk-js homepage, <https://merfolkjs.com>: one Astro page (plus a 404 page) with a pitch,
-a diagram of how the projects fit, a card per project and a footer. It is a plain Astro site, not
-Starlight, and adds no client JavaScript beyond astro-mermaid-kit's runtime and one inline script
-in `BaseLayout.astro`: the theme. It sets `data-theme` on `<html>` from the header's toggle (kept
-in `localStorage`) or else the system setting; `tokens.css` and the kit's `darkSelector` read it.
+The merfolk-js homepage, <https://merfolkjs.com>: one Astro page (plus a 404 page and
+`/llms.txt`) with a pitch, a diagram of how the projects fit, a card per project and a footer. It
+is a plain Astro site, not Starlight, and adds no client JavaScript beyond astro-mermaid-kit's
+runtime and one inline script in `BaseLayout.astro`: the theme. It sets `data-theme` on `<html>`
+from the header's toggle (kept in `localStorage`) or else the system setting; `tokens.css` and the
+kit's `darkSelector` read it. It also closes the phone menu when one of its links is followed.
 
 ## Layout
 
 - `src/pages/index.astro`: the home page and its diagram (`<MermaidDiagram>`).
+- `src/pages/llms.txt.ts`: `/llms.txt` for AI tools, built from `site.ts` and `projects.ts`. A
+  project's `llms` field links its own site's llms.txt; set it only once that file is live.
 - `src/projects.ts`: the project cards. Add or change a project here; `kind` puts it under Packages or Starters.
 - `src/components/ProjectCard.astro`: one card. `Icon.astro`: an inlined Iconify icon (Simple Icons for logos, Lucide for UI).
-- `src/site.ts`: the site's name, description, links and share image.
-- `src/layouts/BaseLayout.astro`: `<head>` (meta, Open Graph, Twitter, favicons), header, footer.
+- `src/site.ts`: the site's name, description, links, share image, mermaid-lint and the footer's
+  "Built with" credits.
+- `src/layouts/BaseLayout.astro`: `<head>` (meta, Open Graph, Twitter, favicons), header (the
+  llms.txt button, GitHub and npm icons, theme toggle; on a phone, a menu button and popover pane
+  instead) and footer (with the "Built with" line).
+- `src/components/HeroMark.astro`: the hero's drawing, the mark drawn in and animated in CSS only
+  (after mermaidlint.com's hero); still under `prefers-reduced-motion`.
 - `src/components/BrandName.astro`: a project name in Fredoka 600 with hyphens drawn as edges.
 - `src/styles/tokens.css`: copied unchanged from merfolk-js/brand. `global.css`: the page styles.
 - `public/`: the brand's favicon set, lockups, mark and dark share card (`og-card.png`), copied

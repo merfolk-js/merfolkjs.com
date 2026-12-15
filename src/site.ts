@@ -6,4 +6,20 @@ export const site = {
   github: 'https://github.com/merfolk-js',
   npm: 'https://www.npmjs.com/org/merfolk-js',
   ogImage: { path: '/og-card.png', width: 1200, height: 630, alt: 'The merfolk-js logo' },
+  /** The sibling project, with its own name and site. */
+  mermaidLint: {
+    name: 'mermaid-lint',
+    href: 'https://mermaidlint.com/',
+    repo: 'https://github.com/jasonworden/mermaid-lint',
+    llms: 'https://mermaidlint.com/llms.txt',
+    summary:
+      'A linter and formatter for Mermaid. It catches diagrams that parse but render wrong, in the CLI, your editor, Prettier, markdownlint and AI tools.',
+  },
+  /** The footer's "Built with" line: what this site is made with. */
+  builtWith: [
+    { name: 'Astro', href: 'https://astro.build' },
+    { name: 'Mermaid', href: 'https://mermaid.js.org' },
+    { name: 'astro-mermaid-kit', href: 'https://astro.merfolkjs.com' },
+    { name: 'mermaid-lightbox', href: 'https://mermaid-lightbox.merfolkjs.com' },
+  ],
 };
