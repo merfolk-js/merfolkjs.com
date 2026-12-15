@@ -153,7 +153,8 @@ const ogImage = new URL(site.ogImage.path, Astro.site).href;
                 <Icon set="simple" name="npm" />
               </a>
             </li>
-            <li>
+            {/* A setting, not a link: a rule sets it apart from the links before it. */}
+            <li class="theme-item">
               <button
                 class="icon-link theme-toggle"
                 type="button"

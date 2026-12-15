@@ -380,6 +380,20 @@ h3 {
   color: var(--mf-teal-text);
 }
 
+/* The theme toggle, after a short vertical rule that separates it from the links. */
+.theme-item {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-inline-start: 0.5rem;
+}
+.theme-item::before {
+  content: '';
+  width: 1px;
+  height: 1.5rem;
+  background: var(--mf-line);
+}
+
 /* One logo and one toggle icon per theme, picked by data-theme, which the toggle sets. */
 .logo .logo-dark,
 .when-dark {

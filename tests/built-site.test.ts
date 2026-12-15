@@ -120,6 +120,8 @@ describe('the home page', () => {
     expect(header).toMatch(/<button [^>]*data-theme-toggle[^>]*>/);
     expect(header).toMatch(/<button [^>]*aria-label="Dark mode"/);
     expect(header).toMatch(/<button [^>]*aria-pressed="false"/);
+    // The toggle is set apart from the links by a rule drawn on its list item.
+    expect(header).toMatch(/<li class="theme-item"[^>]*>\s*<button [^>]*data-theme-toggle/);
     expect(count(header, /<svg [^>]*aria-hidden="true"/g)).toBe(5);
   });
 
