@@ -1,0 +1,329 @@
+/* Page styles. Colours come from the brand's tokens.css: the --mf-*-text colours pass WCAG AA as
+   text in both modes, and the plain logo colours (--mf-pink, --mf-teal, --mf-amber) are only used
+   for shapes. */
+:root {
+  --font-display: 'Fredoka', ui-rounded, system-ui, sans-serif;
+  --font-body: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --radius: 1rem;
+  --wrap: 68rem;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  color-scheme: light dark;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--mf-bg);
+  color: var(--mf-ink);
+  font-family: var(--font-body);
+  font-size: 1.0625rem;
+  line-height: 1.6;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+a {
+  color: var(--mf-teal-text);
+  text-underline-offset: 0.18em;
+}
+a:hover {
+  color: var(--mf-pink-text);
+}
+:focus-visible {
+  outline: 3px solid var(--mf-teal-text);
+  outline-offset: 3px;
+  border-radius: 0.25rem;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.005em;
+}
+
+.wrap {
+  width: min(100% - 2.5rem, var(--wrap));
+  margin-inline: auto;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+.skip-link {
+  position: absolute;
+  top: 0.5rem;
+  left: 0.5rem;
+  z-index: 10;
+  padding: 0.5rem 1rem;
+  border-radius: 0.5rem;
+  background: var(--mf-ink);
+  color: var(--mf-bg);
+  transform: translateY(-200%);
+}
+.skip-link:focus {
+  transform: none;
+}
+
+/* Header */
+.site-header {
+  border-bottom: 1px solid var(--mf-line);
+}
+.header-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: 4.5rem;
+}
+.logo {
+  display: flex;
+  /* The brand's clear space: a quarter of the mark's height. */
+  padding-block: 0.5rem;
+}
+.logo img {
+  display: block;
+  height: 2.25rem;
+  width: auto;
+}
+.site-header ul,
+.footer-links,
+.card-links,
+.cards {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.site-header ul {
+  display: flex;
+  gap: 1.25rem;
+}
+.site-header nav a {
+  color: var(--mf-ink);
+  font-weight: 600;
+  text-decoration: none;
+}
+.site-header nav a:hover {
+  color: var(--mf-teal-text);
+  text-decoration: underline;
+}
+
+/* Hero, after mermaidlint.com's: display type, a dotted sheet behind, the drawing on the right. */
+.hero {
+  position: relative;
+  overflow: hidden;
+  padding-block: clamp(3rem, 2rem + 6vmin, 6rem) clamp(2rem, 1rem + 4vmin, 4rem);
+}
+.hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-image: radial-gradient(circle, var(--mf-line) 1.3px, transparent 1.7px);
+  background-size: 1.5rem 1.5rem;
+  mask-image: radial-gradient(ellipse at 65% 45%, #000 25%, transparent 72%);
+}
+.hero-grid {
+  display: grid;
+  gap: 2rem;
+  align-items: center;
+  justify-items: center;
+  text-align: center;
+}
+.hero h1 {
+  max-width: 15ch;
+  margin: 0;
+  font-size: clamp(2.5rem, 1rem + 6vw, 4.5rem);
+  line-height: 1.05;
+}
+.tagline {
+  max-width: 44ch;
+  margin: 1.25rem auto 0;
+  color: var(--mf-muted);
+  font-size: clamp(1.0625rem, 0.9rem + 0.8vw, 1.3rem);
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem 1rem;
+  margin-top: 2rem;
+}
+.button {
+  display: inline-block;
+  padding: 0.7rem 1.4rem;
+  border: 2px solid transparent;
+  border-radius: 999px;
+  font-family: var(--font-display);
+  font-size: 1.125rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+.button.primary {
+  background: var(--mf-ink);
+  color: var(--mf-bg);
+}
+.button.primary:hover {
+  background: var(--mf-teal-text);
+  color: var(--mf-bg);
+}
+.button.secondary {
+  border-color: var(--mf-line);
+  color: var(--mf-ink);
+}
+.button.secondary:hover {
+  border-color: var(--mf-ink);
+  color: var(--mf-ink);
+}
+.hero-mark {
+  width: min(40%, 10rem);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .button {
+    transition:
+      transform 0.15s ease,
+      background-color 0.15s ease;
+  }
+  .button:hover {
+    transform: translateY(-2px);
+  }
+}
+@media (min-width: 50rem) {
+  .hero-grid {
+    grid-template-columns: 7fr 4fr;
+    justify-items: start;
+    text-align: start;
+  }
+  .tagline {
+    margin-inline: 0;
+  }
+  .actions {
+    justify-content: flex-start;
+  }
+  .hero-mark {
+    width: min(100%, 20rem);
+    justify-self: center;
+  }
+}
+
+/* Sections */
+.section {
+  padding-block: 2.5rem;
+}
+.section h2 {
+  margin: 0 0 0.75rem;
+  font-size: clamp(1.75rem, 1.3rem + 1.5vw, 2.25rem);
+}
+.lede {
+  max-width: 48rem;
+  margin: 0 0 1.5rem;
+  color: var(--mf-muted);
+}
+
+/* Project cards */
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr));
+  gap: 1.25rem;
+}
+.card,
+.sibling {
+  display: flex;
+  flex-direction: column;
+  padding: 1.5rem;
+  border: 1px solid var(--mf-line);
+  border-radius: var(--radius);
+  background: var(--mf-surface);
+}
+.card h3 {
+  margin: 0;
+  font-size: 1.4rem;
+}
+.card p {
+  margin: 0.75rem 0 0;
+}
+.card .pkg {
+  margin-top: 0.25rem;
+  color: var(--mf-muted);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.875rem;
+}
+.card-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.25rem;
+  margin-top: auto;
+  padding-top: 1.25rem;
+}
+.card-primary {
+  font-weight: 600;
+}
+.sibling {
+  max-width: 48rem;
+}
+.sibling h2 {
+  font-size: 1.5rem;
+}
+.sibling p {
+  margin: 0;
+}
+
+.not-found {
+  min-height: 50vh;
+}
+
+/* Footer */
+.site-footer {
+  margin-top: 3rem;
+  border-top: 1px solid var(--mf-line);
+  color: var(--mf-muted);
+  font-size: 0.9375rem;
+}
+.footer-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem 2rem;
+  padding-block: 2rem;
+}
+.footer-about {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  max-width: 34rem;
+}
+.footer-about img {
+  flex: none;
+}
+.footer-about p {
+  margin: 0;
+}
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.25rem;
+}

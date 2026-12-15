@@ -1,0 +1,110 @@
+---
+import { MermaidDiagram } from '@merfolk-js/astro-mermaid-kit/components';
+import BrandName from '../components/BrandName.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { projects } from '../projects';
+import { site } from '../site';
+
+// How the projects fit together, drawn by astro-mermaid-kit, the way a site using it would.
+const family = `flowchart TD
+    lightbox["mermaid-lightbox"] -->|"zoom and pan"| kit["astro-mermaid-kit"]
+    kit -->|"figures"| starters
+    lint["mermaid-lint"] -.->|"checks the source"| starters
+    subgraph starters["Starters"]
+        astro["astro-mermaid-starter"]
+        starlight["starlight-mermaid-starter"]
+    end`;
+---
+
+<BaseLayout>
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <h1 id="hero-title">Mermaid diagrams, ready for the&nbsp;web</h1>
+        <p class="tagline">
+          merfolk-js makes small, open-source tools for{' '}
+          <a href="https://mermaid.js.org/">Mermaid</a>: a lightbox to zoom into any diagram, an
+          Astro integration that turns fences into figures, and starters that wire it all up.
+        </p>
+        <div class="actions">
+          <a class="button primary" href="#projects">
+            See the projects
+          </a>
+          <a class="button secondary" href={site.github}>
+            merfolk-js on GitHub
+          </a>
+        </div>
+      </div>
+      <img class="hero-mark" src="/mark.svg" alt="" width="320" height="320" />
+    </div>
+  </section>
+
+  <section class="wrap section" aria-labelledby="fit-title">
+    <h2 id="fit-title">How the pieces fit</h2>
+    <p class="lede">
+      Each tool works on its own, and each builds on the one before it. This diagram is drawn by
+      astro-mermaid-kit, like every diagram on a site that uses it: select Enlarge to open it in the
+      lightbox.
+    </p>
+    <MermaidDiagram code={family} caption="The merfolk-js projects" />
+  </section>
+
+  <section class="wrap section" id="projects" aria-labelledby="projects-title">
+    <h2 id="projects-title">Projects</h2>
+    <ul class="cards">
+      {projects.map((project) => (
+        <li class="card">
+          <h3>
+            <BrandName name={project.name} />
+          </h3>
+          {project.pkg && <p class="pkg">{project.pkg}</p>}
+          <p>{project.summary}</p>
+          <ul class="card-links">
+            <li>
+              <a class="card-primary" href={project.home.href}>
+                {project.home.label}
+                <span class="visually-hidden">: {project.name}</span>
+              </a>
+            </li>
+            {project.pkg && (
+              <li>
+                <a href={`https://www.npmjs.com/package/${project.pkg}`}>
+                  npm<span class="visually-hidden">: {project.pkg}</span>
+                </a>
+              </li>
+            )}
+            <li>
+              <a href={project.repo}>
+                GitHub<span class="visually-hidden">: {project.name}</span>
+              </a>
+            </li>
+          </ul>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <section class="wrap section" aria-labelledby="sibling-title">
+    <div class="sibling">
+      <h2 id="sibling-title">
+        Also: <BrandName name="mermaid-lint" />
+      </h2>
+      <p>
+        A linter and formatter for Mermaid, with its own name and site. It catches diagrams that
+        parse but render wrong, in the CLI, your editor, Prettier, markdownlint and AI tools.
+      </p>
+      <ul class="card-links">
+        <li>
+          <a class="card-primary" href="https://mermaidlint.com/">
+            mermaidlint.com
+          </a>
+        </li>
+        <li>
+          <a href="https://github.com/jasonworden/mermaid-lint">
+            GitHub<span class="visually-hidden">: mermaid-lint</span>
+          </a>
+        </li>
+      </ul>
+    </div>
+  </section>
+</BaseLayout>

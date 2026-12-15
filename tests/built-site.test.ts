@@ -1,0 +1,161 @@
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { describe, expect, it } from 'vitest';
+import { projects } from '../src/projects';
+
+const dist = fileURLToPath(new URL('../dist/', import.meta.url));
+const read = (file: string) => fs.readFileSync(path.join(dist, file), 'utf8');
+const exists = (file: string) => fs.existsSync(path.join(dist, file));
+const count = (text: string, pattern: RegExp) => (text.match(pattern) ?? []).length;
+
+const pages = fs
+  .readdirSync(dist, { recursive: true, encoding: 'utf8' })
+  .filter((file) => file.endsWith('.html'));
+const home = read('index.html');
+
+/** The value of every `attr="…"` on the page. */
+const attributes = (html: string, attr: string) =>
+  [...html.matchAll(new RegExp(`\\s${attr}="([^"]*)"`, 'g'))].map(([, value]) => value ?? '');
+
+/** The `content` of a `<meta>` tag, found by its `name` or `property`. */
+const meta = (key: string) =>
+  home.match(new RegExp(`<meta (?:name|property)="${key}" content="([^"]*)"`))?.[1];
+
+describe('internal links and assets', () => {
+  it('resolve to a file in dist/ on every page', () => {
+    const missing = pages.flatMap((page) =>
+      [...attributes(read(page), 'href'), ...attributes(read(page), 'src')]
+        .filter((url) => url.startsWith('/') && !url.startsWith('//'))
+        .map((url) => decodeURI(url.split(/[?#]/)[0] ?? ''))
+        .filter((url) => !exists(url.endsWith('/') ? `${url}index.html` : url))
+        .map((url) => `${page}: ${url}`),
+    );
+    expect(pages.length).toBeGreaterThan(0);
+    expect(missing).toEqual([]);
+  });
+
+  it('point at an element on the page for every #fragment', () => {
+    const ids = new Set(attributes(home, 'id'));
+    const fragments = attributes(home, 'href')
+      .filter((href) => href.startsWith('#'))
+      .map((href) => href.slice(1));
+    expect(fragments.length).toBeGreaterThan(0);
+    expect(fragments.filter((id) => !ids.has(id))).toEqual([]);
+  });
+
+  it('include each manifest icon', () => {
+    const manifest = JSON.parse(read('site.webmanifest')) as { icons: { src: string }[] };
+    expect(manifest.icons.filter(({ src }) => !exists(src))).toEqual([]);
+  });
+});
+
+describe('the diagram', () => {
+  it('is built as one astro-mermaid-kit figure, with its caption and Enlarge button', () => {
+    expect(count(home, /<pre class="mermaid" data-diagram="flowchart TD/g)).toBe(1);
+    expect(count(home, /class="mermaid-figure/g)).toBe(1);
+    expect(count(home, /<button [^>]*class="mermaid-enlarge"/g)).toBe(1);
+    expect(home).toMatch(/class="mermaid-caption-text">The merfolk-js projects</);
+  });
+
+  it('names every project it draws', () => {
+    const diagram = (home.match(/data-diagram="([^"]*)"/)?.[1] ?? '').replaceAll('&quot;', '"');
+    for (const { name } of projects) expect(diagram).toContain(`"${name}"`);
+    expect(diagram).toContain('"mermaid-lint"');
+  });
+
+  it('loads the kit runtime, which draws the diagram in the browser', () => {
+    // Astro bundles the kit's runtime into the page's one module script, which starts it with
+    // the site's config, dark selector included.
+    const scripts = home.match(/<script type="module" src="[^"]+"/g) ?? [];
+    expect(scripts).toHaveLength(1);
+    const src = scripts[0]?.match(/src="([^"]+)"/)?.[1] ?? '';
+    expect(read(src)).toMatch(/darkSelector:.html\[data-theme='dark'\]/);
+  });
+});
+
+describe('the home page', () => {
+  it('has one card per project, linking to its docs or demo and its repository', () => {
+    const hrefs = new Set(attributes(home, 'href'));
+    expect(count(home, /<li class="card"/g)).toBe(projects.length);
+    for (const project of projects) {
+      expect(hrefs).toContain(project.home.href);
+      expect(hrefs).toContain(project.repo);
+      if (project.pkg) expect(hrefs).toContain(`https://www.npmjs.com/package/${project.pkg}`);
+    }
+  });
+
+  it('links mermaid-lint, the npm scope and the GitHub org', () => {
+    const hrefs = new Set(attributes(home, 'href'));
+    expect(hrefs).toContain('https://mermaidlint.com/');
+    expect(hrefs).toContain('https://www.npmjs.com/org/merfolk-js');
+    expect(hrefs).toContain('https://github.com/merfolk-js');
+  });
+
+  it('has one h1, a main landmark and a skip link to it', () => {
+    expect(count(home, /<h1[\s>]/g)).toBe(1);
+    expect(home).toContain('<main id="main"');
+    expect(home).toContain('href="#main"');
+  });
+
+  it('gives every image an alt attribute', () => {
+    const imgs = home.match(/<img\b[^>]*>/g) ?? [];
+    expect(imgs.length).toBeGreaterThan(0);
+    expect(imgs.filter((img) => !/\salt="/.test(img))).toEqual([]);
+  });
+
+  it('adds no script of its own beyond the theme sync', () => {
+    // The kit's runtime is a module script with a src; the only inline one is BaseLayout's.
+    const inline = (home.match(/<script(?![^>]*\ssrc=)[^>]*>[\s\S]*?<\/script>/g) ?? []).filter(
+      (script) => !/type="application\/json"/.test(script),
+    );
+    expect(inline).toHaveLength(1);
+    expect(inline[0]).toContain('prefers-color-scheme: dark');
+  });
+});
+
+describe('meta tags', () => {
+  it('sets the title, description and canonical URL', () => {
+    expect(home).toMatch(/<title>merfolk-js: tools for Mermaid diagrams<\/title>/);
+    expect(meta('description')).toMatch(/^merfolk-js makes small, open-source tools/);
+    expect(home).toContain('<link rel="canonical" href="https://merfolkjs.com/"');
+  });
+
+  it('sets Open Graph and Twitter cards with the brand share image', () => {
+    expect(meta('og:url')).toBe('https://merfolkjs.com/');
+    expect(meta('og:image')).toBe('https://merfolkjs.com/og-card.png');
+    expect(meta('og:image:width')).toBe('1200');
+    expect(meta('og:image:height')).toBe('630');
+    expect(meta('twitter:card')).toBe('summary_large_image');
+    expect(meta('twitter:image')).toBe('https://merfolkjs.com/og-card.png');
+    expect(exists('og-card.png')).toBe(true);
+  });
+
+  it('links the brand favicon set', () => {
+    for (const href of [
+      '/favicon.ico',
+      '/favicon.svg',
+      '/apple-touch-icon.png',
+      '/site.webmanifest',
+    ])
+      expect(attributes(home, 'href')).toContain(href);
+  });
+
+  it('keeps the 404 page out of search results', () => {
+    const notFound = read('404.html');
+    expect(notFound).toContain('<meta name="robots" content="noindex"');
+    expect(notFound).not.toContain('rel="canonical"');
+  });
+});
+
+describe('sitemap and robots.txt', () => {
+  it('lists the home page and not the 404 page', () => {
+    const urls = [...read('sitemap-0.xml').matchAll(/<loc>([^<]*)<\/loc>/g)].map(([, url]) => url);
+    expect(urls).toEqual(['https://merfolkjs.com/']);
+  });
+
+  it('points crawlers at the sitemap', () => {
+    expect(read('robots.txt')).toContain('Sitemap: https://merfolkjs.com/sitemap-index.xml');
+    expect(read('sitemap-index.xml')).toContain('https://merfolkjs.com/sitemap-0.xml');
+  });
+});

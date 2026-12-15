@@ -1,0 +1,37 @@
+---
+// A project name set the brand's way: Fredoka 600, each hyphen drawn as a short amber edge. The
+// hyphen itself stays in the text, transparent, so it is still read aloud, copied and searched. A
+// long name may break after an edge, never inside a word.
+interface Props {
+  name: string;
+}
+const parts = Astro.props.name.split('-');
+---
+
+<span class="brand-name">
+  {parts.map((part, i) => (
+    <>
+      {i > 0 && (
+        <>
+          <span class="edge">-</span>
+          <wbr />
+        </>
+      )}
+      {part}
+    </>
+  ))}
+</span>
+
+<style>
+  .brand-name {
+    font-family: var(--font-display);
+    font-weight: 600;
+  }
+  .edge {
+    display: inline-block;
+    width: 0.34em;
+    color: transparent;
+    background: linear-gradient(var(--mf-amber), var(--mf-amber)) center / 100% 0.12em no-repeat;
+    border-radius: 0.06em;
+  }
+</style>
