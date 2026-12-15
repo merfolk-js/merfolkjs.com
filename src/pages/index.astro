@@ -1,6 +1,7 @@
 ---
 import { MermaidDiagram } from '@merfolk-js/astro-mermaid-kit/components';
 import BrandName from '../components/BrandName.astro';
+import HeroMark from '../components/HeroMark.astro';
 import ProjectCard from '../components/ProjectCard.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { projects } from '../projects';
@@ -39,7 +40,7 @@ const family = `flowchart TD
           </a>
         </div>
       </div>
-      <img class="hero-mark" src="/mark.svg" alt="" width="320" height="320" />
+      <HeroMark />
     </div>
   </section>
 
@@ -87,12 +88,12 @@ const family = `flowchart TD
       </p>
       <ul class="card-links">
         <li>
-          <a class="card-primary" href="https://mermaidlint.com/">
+          <a class="card-primary" href={site.mermaidLint.href}>
             mermaidlint.com
           </a>
         </li>
         <li>
-          <a href="https://github.com/jasonworden/mermaid-lint">
+          <a href={site.mermaidLint.repo}>
             GitHub<span class="visually-hidden">: mermaid-lint</span>
           </a>
         </li>

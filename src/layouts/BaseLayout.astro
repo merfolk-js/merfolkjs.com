@@ -14,6 +14,14 @@ interface Props {
 
 const { title = site.title, description = site.description, noindex = false } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
+// "Astro, Mermaid, … and mermaid-lightbox.", each name a link. The full stop is a part of its own:
+// written after the list in the markup, Prettier would put it on its own line, which adds a space.
+const builtWith = [
+  ...new Intl.ListFormat('en-GB', { type: 'conjunction' }).formatToParts(
+    site.builtWith.map(({ name }) => name),
+  ),
+  { type: 'literal', value: '.' },
+];
 const ogImage = new URL(site.ogImage.path, Astro.site).href;
 ---
 
@@ -122,6 +130,19 @@ const ogImage = new URL(site.ogImage.path, Astro.site).href;
         </a>
         <nav aria-label="Elsewhere">
           <ul>
+            {/*
+              The llms.txt button, as on starlight-mermaid-starter and mermaidlint.com's docs: the
+              site in plain text for AI tools. The icon is a page with a folded corner and lines
+              of text, with a sparkle where its lower right corner would be.
+            */}
+            <li>
+              <a class="llms-link" href="/llms.txt" title="Read this site from an AI tool">
+                <svg viewBox="3 2 20.5 21.5" aria-hidden="true" focusable="false">
+                  <path d="M12 21H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h8l5 5v4M14 3v4a1 1 0 0 0 1 1h4M8 9h1.5M8 13h6M8 17h2.5M18 13.5q.6 3.9 4.5 4.5-3.9.6-4.5 4.5-.6-3.9-4.5-4.5 3.9-.6 4.5-4.5z"></path>
+                </svg>
+                llms.txt
+              </a>
+            </li>
             <li>
               <a class="icon-link" href={site.github} aria-label="merfolk-js on GitHub">
                 <Icon set="simple" name="github" />
@@ -171,6 +192,16 @@ const ogImage = new URL(site.ogImage.path, Astro.site).href;
             <a href="https://github.com/merfolk-js/merfolkjs.com">Site source</a>
           </li>
         </ul>
+        <p class="built-with">
+          Built with{' '}
+          {builtWith.map(({ type, value }) =>
+            type === 'element' ? (
+              <a href={site.builtWith.find(({ name }) => name === value)?.href}>{value}</a>
+            ) : (
+              value
+            ),
+          )}
+        </p>
       </div>
     </footer>
   </body>

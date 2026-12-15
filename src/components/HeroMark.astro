@@ -1,0 +1,251 @@
+---
+// The hero's drawing: the brand mark, drawn in like a diagram when the page loads (the diamond,
+// then the stem, then the two arches branching from it, then the arrowheads), with dots flowing
+// along its edges and a few loose shapes floating around it, after mermaidlint.com's hero. The
+// shapes and colours are the mark's own (public/mark.svg); the pink arch runs the other way here
+// so it draws and flows out from the centre. The stem sits on top of the arches, as in the mark.
+// With reduced motion it is the plain mark.
+---
+
+<svg class="hero-mark" viewBox="-14 -6 92 76" aria-hidden="true">
+  <defs>
+    <!-- Masks for the flowing dots: white shows them, black hides them. -->
+    <linearGradient
+      id="hero-mark-stem"
+      gradientUnits="userSpaceOnUse"
+      x1="0"
+      y1="17"
+      x2="0"
+      y2="48"
+    >
+      <stop offset="0" stop-color="#000"></stop>
+      <stop offset="0.25" stop-color="#fff"></stop>
+      <stop offset="0.7" stop-color="#fff"></stop>
+      <stop offset="1" stop-color="#000"></stop>
+    </linearGradient>
+    <linearGradient
+      id="hero-mark-bottom"
+      gradientUnits="userSpaceOnUse"
+      x1="0"
+      y1="39"
+      x2="0"
+      y2="48"
+    >
+      <stop offset="0" stop-color="#fff"></stop>
+      <stop offset="1" stop-color="#000"></stop>
+    </linearGradient>
+    <linearGradient
+      id="hero-mark-centre"
+      gradientUnits="userSpaceOnUse"
+      x1="12"
+      y1="0"
+      x2="52"
+      y2="0"
+    >
+      <stop offset="0.25" stop-color="#fff"></stop>
+      <stop offset="0.4" stop-color="#000"></stop>
+      <stop offset="0.6" stop-color="#000"></stop>
+      <stop offset="0.75" stop-color="#fff"></stop>
+    </linearGradient>
+    <mask id="hero-mark-fade-stem" maskUnits="userSpaceOnUse" x="-14" y="-6" width="92" height="76">
+      <rect x="-14" y="-6" width="92" height="76" fill="url(#hero-mark-stem)"></rect>
+    </mask>
+    <mask
+      id="hero-mark-fade-centre"
+      maskUnits="userSpaceOnUse"
+      x="-14"
+      y="-6"
+      width="92"
+      height="76"
+    >
+      <rect x="-14" y="-6" width="92" height="76" fill="url(#hero-mark-centre)"></rect>
+    </mask>
+    <mask
+      id="hero-mark-fade-bottom"
+      maskUnits="userSpaceOnUse"
+      x="-14"
+      y="-6"
+      width="92"
+      height="76"
+    >
+      <rect x="-14" y="-6" width="92" height="76" fill="url(#hero-mark-bottom)"></rect>
+    </mask>
+  </defs>
+  <g class="bits">
+    <!-- Two mirrored pairs, each 36 units either side of the mark's centre line (x = 32). -->
+    <circle class="bit one" cx="-4" cy="22" r="3" fill="#f08c00"></circle>
+    <path class="bit two" d="M68 18l4 4-4 4-4-4Z" fill="#e23d78"></path>
+    <rect class="bit three" x="65" y="49" width="6" height="6" rx="1.8" fill="#0e9f8e"></rect>
+    <circle
+      class="bit four"
+      cx="-4"
+      cy="52"
+      r="2.6"
+      fill="none"
+      stroke="#0e9f8e"
+      stroke-width="1.6"
+    ></circle>
+  </g>
+  <g class="mark">
+    <!-- The dots fade in as they leave a shape and out as they reach one: the stem's below the
+         diamond, the arches' beside the stem, and all of them above the arrowheads. Their paths
+         also start and end under those shapes, so no dot is ever cut off in the open. -->
+    <path class="edge left" d="M32 32a10 10 0 0 0-20 0V48" stroke="#e23d78" pathLength="1"></path>
+    <path class="edge right" d="M32 32a10 10 0 0 1 20 0V48" stroke="#0e9f8e" pathLength="1"></path>
+    <g mask="url(#hero-mark-fade-bottom)">
+      <g mask="url(#hero-mark-fade-centre)">
+        <path class="flow" d="M32 32a10 10 0 0 0-20 0V53" pathLength="1"></path>
+        <path class="flow" d="M32 32a10 10 0 0 1 20 0V53" pathLength="1"></path>
+      </g>
+    </g>
+    <path class="edge stem" d="M32 15V48" stroke="#f08c00" pathLength="1"></path>
+    <path class="flow" d="M32 10V53" pathLength="1" mask="url(#hero-mark-fade-stem)"></path>
+    <path class="node head left" d="M5.5 47.5H18.5L12 58Z" fill="#e23d78" stroke="#e23d78"></path>
+    <path class="node head stem" d="M25.5 47.5H38.5L32 58Z" fill="#f08c00" stroke="#f08c00"></path>
+    <path class="node head right" d="M45.5 47.5H58.5L52 58Z" fill="#0e9f8e" stroke="#0e9f8e"></path>
+    <path
+      class="node diamond"
+      d="M32 5.5 38.5 12 32 18.5 25.5 12Z"
+      fill="#f08c00"
+      stroke="#f08c00"
+    ></path>
+  </g>
+</svg>
+
+<style>
+  .hero-mark {
+    width: min(55%, 13rem);
+    height: auto;
+    overflow: visible;
+  }
+  .edge {
+    fill: none;
+    stroke-width: 6.5;
+  }
+  .node {
+    stroke-width: 2.5;
+    stroke-linejoin: round;
+  }
+  /* The dots only appear with motion; without it the mark is unchanged. */
+  .flow {
+    display: none;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    /* Drawing in. `backwards` holds each part at its start until its delay is up. */
+    /* The gap is longer than the path (pathLength 1): browsers measure the arcs a little long,
+       and with a gap of exactly 1 their ends spill into the next dash before they are drawn. */
+    .edge {
+      stroke-dasharray: 1.1;
+      animation: draw 0.7s ease-in-out backwards;
+    }
+    .edge.stem {
+      animation-delay: 0.3s;
+    }
+    .edge.left,
+    .edge.right {
+      animation-delay: 0.65s;
+      animation-duration: 0.6s;
+    }
+    .node {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: pop 0.45s cubic-bezier(0.34, 1.56, 0.64, 1) backwards;
+    }
+    .head {
+      transform-origin: center top;
+    }
+    .diamond {
+      animation-delay: 0.05s;
+    }
+    .head.stem {
+      animation-delay: 0.9s;
+    }
+    .head.left,
+    .head.right {
+      animation-delay: 1.15s;
+    }
+
+    /* Then, for as long as the page is open: dots flowing down the edges, the mark and the
+       loose shapes bobbing out of step. */
+    .flow {
+      display: inline;
+      fill: none;
+      stroke: #fff;
+      stroke-opacity: 0.75;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-dasharray: 0 0.2;
+      animation:
+        fade-in 0.4s 1.4s backwards,
+        flow 1.8s 1.4s linear infinite;
+    }
+    .mark {
+      animation: bob 6s 1.6s ease-in-out infinite;
+    }
+    .bit {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation:
+        pop 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) backwards,
+        bob 7s ease-in-out infinite;
+    }
+    .bit.one {
+      animation-delay:
+        1.3s,
+        -1.2s;
+    }
+    .bit.two {
+      animation-delay:
+        1.4s,
+        -2.8s;
+    }
+    .bit.three {
+      animation-delay:
+        1.5s,
+        -4.1s;
+    }
+    .bit.four {
+      animation-delay:
+        1.6s,
+        -5.5s;
+    }
+  }
+
+  @keyframes draw {
+    from {
+      stroke-dashoffset: 1.1;
+    }
+    to {
+      stroke-dashoffset: 0;
+    }
+  }
+  @keyframes pop {
+    from {
+      scale: 0;
+      opacity: 0;
+    }
+  }
+  @keyframes fade-in {
+    from {
+      opacity: 0;
+    }
+  }
+  @keyframes flow {
+    to {
+      stroke-dashoffset: -0.2;
+    }
+  }
+  @keyframes bob {
+    50% {
+      translate: 0 -2px;
+    }
+  }
+
+  @media (min-width: 50rem) {
+    .hero-mark {
+      width: min(100%, 22rem);
+      justify-self: center;
+    }
+  }
+</style>
