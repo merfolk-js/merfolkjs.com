@@ -112,6 +112,7 @@ h3 {
 .site-header ul,
 .footer-links,
 .card-links,
+.card-more,
 .cards {
   margin: 0;
   padding: 0;
@@ -258,13 +259,60 @@ h3 {
 }
 .card-links {
   display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem 1.25rem;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
   margin-top: auto;
   padding-top: 1.25rem;
 }
-.card-primary {
+/* A card's links: its docs or demo as a tinted pill, then GitHub and npm as icon buttons. */
+.card-links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35em;
+  color: var(--mf-muted);
+  font-size: 0.9375rem;
+  font-weight: 500;
+  text-decoration: none;
+}
+.card-more {
+  display: flex;
+  gap: 0.25rem;
+}
+.card-more a {
+  justify-content: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 999px;
+}
+.card-more a:where(:hover) {
+  background: var(--mf-line);
+  color: var(--mf-ink);
+}
+.card-links .card-primary {
+  padding: 0.35rem 0.55rem 0.35rem 0.8rem;
+  border: 1px solid color-mix(in srgb, var(--mf-teal-text) 40%, transparent);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--mf-teal-text) 12%, transparent);
+  color: var(--mf-teal-text);
   font-weight: 600;
+}
+.card-links .card-primary:hover {
+  border-color: var(--mf-teal-text);
+  background: color-mix(in srgb, var(--mf-teal-text) 22%, transparent);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .card-links a {
+    transition:
+      color 0.15s ease,
+      background-color 0.15s ease;
+  }
+  .card-primary .icon {
+    transition: transform 0.15s ease;
+  }
+  .card-primary:hover .icon {
+    transform: translate(2px, -2px);
+  }
 }
 .sibling {
   max-width: 48rem;
@@ -312,22 +360,43 @@ h3 {
   flex-wrap: wrap;
   gap: 0.5rem 1.25rem;
 }
+/* Like the cards' npm and GitHub links: an icon and quiet text, teal on hover. inline-flex also
+   drops the spaces Prettier's wrapping leaves around the text. */
+.footer-links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4em;
+  color: var(--mf-muted);
+  font-weight: 500;
+  text-decoration: none;
+}
+.footer-links a:where(:hover) {
+  color: var(--mf-teal-text);
+}
 
 /* The footer's "Built with" line, on a row of its own under the rest. */
-.built-with {
+/* The bottom row: what the site is built with on the left, who made it on the right. */
+.footer-credits {
+  display: flex;
   flex-basis: 100%;
-  margin: 0;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.5rem 2rem;
   padding-top: 1rem;
   border-top: 1px solid var(--mf-line);
+}
+.built-with,
+.made-by {
+  margin: 0;
   text-wrap: balance;
 }
-.built-with a {
+.footer-credits a {
   color: inherit;
   white-space: nowrap;
   text-decoration-color: color-mix(in srgb, currentcolor 45%, transparent);
   text-underline-offset: 0.2em;
 }
-.built-with a:hover {
+.footer-credits a:hover {
   color: var(--mf-teal-text);
   text-decoration-color: currentcolor;
 }

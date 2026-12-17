@@ -1,9 +1,17 @@
+/**
+ * Spread onto a link to another site or another merfolkjs.com subdomain, so it opens in a new tab
+ * and the reader keeps this page. Links within this site stay in the same tab.
+ */
+export const newTab = { target: '_blank', rel: 'noopener' } as const;
+
 export const site = {
   name: 'merfolk-js',
   title: 'merfolk-js: tools for Mermaid diagrams',
   description:
     'merfolk-js makes small, open-source tools for Mermaid diagrams: a click-to-zoom lightbox, an Astro integration, and Astro and Starlight starters.',
   github: 'https://github.com/merfolk-js',
+  /** Who makes merfolk-js, credited in the footer. */
+  author: { name: 'Jason Worden', href: 'https://jasonworden.com/' },
   npm: 'https://www.npmjs.com/org/merfolk-js',
   ogImage: { path: '/og-card.png', width: 1200, height: 630, alt: 'The merfolk-js logo' },
   /** The sibling project, with its own name and site. */

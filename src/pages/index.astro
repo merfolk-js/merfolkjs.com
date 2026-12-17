@@ -2,20 +2,21 @@
 import { MermaidDiagram } from '@merfolk-js/astro-mermaid-kit/components';
 import BrandName from '../components/BrandName.astro';
 import HeroMark from '../components/HeroMark.astro';
+import Icon from '../components/Icon.astro';
 import ProjectCard from '../components/ProjectCard.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { projects } from '../projects';
-import { site } from '../site';
+import { newTab, site } from '../site';
 
 const packages = projects.filter((project) => project.kind === 'package');
 const starters = projects.filter((project) => project.kind === 'starter');
 
 // How the projects fit together, drawn by astro-mermaid-kit, the way a site using it would.
 const family = `flowchart TD
-    lightbox["mermaid-lightbox"] -->|"zoom and pan"| kit["astro-mermaid-kit"]
-    kit -->|"figures"| starters
-    lint["mermaid-lint"] -.->|"checks the source"| starters
-    subgraph starters["Starters"]
+    lightbox["mermaid-lightbox"] -->|"adds zoom and pan to"| kit["astro-mermaid-kit"]
+    kit -->|"draws the diagrams in"| starters
+    lint["mermaid-lint"] -.->|"checks the diagrams in"| starters
+    subgraph starters["Starter templates"]
         astro["astro-mermaid-starter"]
         starlight["starlight-mermaid-starter"]
     end`;
@@ -28,14 +29,15 @@ const family = `flowchart TD
         <h1 id="hero-title">Mermaid diagrams, ready for the&nbsp;web</h1>
         <p class="tagline">
           merfolk-js makes small, open-source tools for{' '}
-          <a href="https://mermaid.js.org/">Mermaid</a>: a lightbox to zoom into any diagram, an
-          Astro integration that turns fences into figures, and starters that wire it all up.
+          <a href="https://mermaid.js.org/" {...newTab} set:text="Mermaid" />: a lightbox to zoom
+          into any diagram, an Astro integration that turns fences into figures, and starters that
+          wire it all up.
         </p>
         <div class="actions">
           <a class="button primary" href="#packages">
             See the projects
           </a>
-          <a class="button secondary" href={site.github}>
+          <a class="button secondary" href={site.github} {...newTab}>
             merfolk-js on GitHub
           </a>
         </div>
@@ -65,7 +67,7 @@ const family = `flowchart TD
   </section>
 
   <section class="wrap section" id="starters" aria-labelledby="starters-title">
-    <h2 id="starters-title">Starters</h2>
+    <h2 id="starters-title">Starter templates</h2>
     <p class="lede">
       Templates for a new site, with astro-mermaid-kit and mermaid-lint already set up: diagrams
       render, lint and format from the first commit.
@@ -88,14 +90,20 @@ const family = `flowchart TD
       </p>
       <ul class="card-links">
         <li>
-          <a class="card-primary" href={site.mermaidLint.href}>
+          <a class="card-primary" href={site.mermaidLint.href} {...newTab}>
             mermaidlint.com
+            <Icon set="lucide" name="arrow-up-right" size="1rem" />
           </a>
         </li>
         <li>
-          <a href={site.mermaidLint.repo}>
-            GitHub<span class="visually-hidden">: mermaid-lint</span>
-          </a>
+          <ul class="card-more">
+            <li>
+              <a href={site.mermaidLint.repo} title="GitHub" {...newTab}>
+                <Icon set="simple" name="github" />
+                <span class="visually-hidden">GitHub: mermaid-lint</span>
+              </a>
+            </li>
+          </ul>
         </li>
       </ul>
     </div>

@@ -3,7 +3,7 @@ import '@fontsource/fredoka/latin-600.css';
 import '../styles/tokens.css';
 import '../styles/global.css';
 import Icon from '../components/Icon.astro';
-import { site } from '../site';
+import { newTab, site } from '../site';
 
 interface Props {
   title?: string;
@@ -18,7 +18,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site).href;
 const sections = [
   { href: '/#fit', label: 'How the pieces fit' },
   { href: '/#packages', label: 'Packages' },
-  { href: '/#starters', label: 'Starters' },
+  { href: '/#starters', label: 'Starter templates' },
   { href: '/#mermaid-lint', label: 'mermaid-lint' },
 ];
 // "Astro, Mermaid, … and mermaid-lightbox.", each name a link. The full stop is a part of its own:
@@ -29,6 +29,8 @@ const builtWith = [
   ),
   { type: 'literal', value: '.' },
 ];
+/** The link for a name in the footer's "Built with" line. */
+const creditHref = (name: string) => site.builtWith.find((credit) => credit.name === name)?.href;
 const ogImage = new URL(site.ogImage.path, Astro.site).href;
 ---
 
@@ -157,12 +159,12 @@ const ogImage = new URL(site.ogImage.path, Astro.site).href;
               </a>
             </li>
             <li>
-              <a class="icon-link" href={site.github} aria-label="merfolk-js on GitHub">
+              <a class="icon-link" href={site.github} aria-label="merfolk-js on GitHub" {...newTab}>
                 <Icon set="simple" name="github" />
               </a>
             </li>
             <li>
-              <a class="icon-link" href={site.npm} aria-label="merfolk-js on npm">
+              <a class="icon-link" href={site.npm} aria-label="merfolk-js on npm" {...newTab}>
                 <Icon set="simple" name="npm" />
               </a>
             </li>
@@ -235,25 +237,39 @@ const ogImage = new URL(site.ogImage.path, Astro.site).href;
         </div>
         <ul class="footer-links">
           <li>
-            <a href={site.github}>GitHub</a>
+            <a href={site.github} {...newTab}>
+              <Icon set="simple" name="github" size="1rem" />
+              GitHub
+            </a>
           </li>
           <li>
-            <a href={site.npm}>npm</a>
+            <a href={site.npm} {...newTab}>
+              <Icon set="simple" name="npm" size="1rem" />
+              npm
+            </a>
           </li>
           <li>
-            <a href="https://github.com/merfolk-js/merfolkjs.com">Site source</a>
+            <a href="https://github.com/merfolk-js/merfolkjs.com" {...newTab}>
+              <Icon set="lucide" name="code-xml" size="1rem" />
+              Site source
+            </a>
           </li>
         </ul>
-        <p class="built-with">
-          Built with{' '}
-          {builtWith.map(({ type, value }) =>
-            type === 'element' ? (
-              <a href={site.builtWith.find(({ name }) => name === value)?.href}>{value}</a>
-            ) : (
-              value
-            ),
-          )}
-        </p>
+        <div class="footer-credits">
+          <p class="built-with">
+            Built with{' '}
+            {builtWith.map(({ type, value }) =>
+              type === 'element' ? (
+                <a href={creditHref(value)} {...newTab} set:text={value} />
+              ) : (
+                value
+              ),
+            )}
+          </p>
+          <p class="made-by">
+            Made by <a href={site.author.href} {...newTab} set:text={site.author.name} />.
+          </p>
+        </div>
       </div>
     </footer>
   </body>
