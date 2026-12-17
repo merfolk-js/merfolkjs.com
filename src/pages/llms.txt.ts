@@ -29,7 +29,7 @@ export const text = [
   '',
   section('Packages', 'package'),
   '',
-  section('Starters', 'starter'),
+  section('Starter templates', 'starter'),
   '',
   '## Related',
   '',

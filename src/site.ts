@@ -1,3 +1,9 @@
+/**
+ * Spread onto a link to another site or another merfolkjs.com subdomain, so it opens in a new tab
+ * and the reader keeps this page. Links within this site stay in the same tab.
+ */
+export const newTab = { target: '_blank', rel: 'noopener' } as const;
+
 export const site = {
   name: 'merfolk-js',
   title: 'merfolk-js: tools for Mermaid diagrams',

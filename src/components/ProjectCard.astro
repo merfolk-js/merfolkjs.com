@@ -1,5 +1,6 @@
 ---
 import type { Project } from '../projects';
+import { newTab } from '../site';
 import BrandName from './BrandName.astro';
 
 interface Props {
@@ -17,20 +18,20 @@ const { project } = Astro.props;
   <p>{project.summary}</p>
   <ul class="card-links">
     <li>
-      <a class="card-primary" href={project.home.href}>
+      <a class="card-primary" href={project.home.href} {...newTab}>
         {project.home.label}
         <span class="visually-hidden">: {project.name}</span>
       </a>
     </li>
     {project.pkg && (
       <li>
-        <a href={`https://www.npmjs.com/package/${project.pkg}`}>
+        <a href={`https://www.npmjs.com/package/${project.pkg}`} {...newTab}>
           npm<span class="visually-hidden">: {project.pkg}</span>
         </a>
       </li>
     )}
     <li>
-      <a href={project.repo}>
+      <a href={project.repo} {...newTab}>
         GitHub<span class="visually-hidden">: {project.name}</span>
       </a>
     </li>

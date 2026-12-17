@@ -102,6 +102,18 @@ describe('the home page', () => {
     }
   });
 
+  it('opens every link to another site or subdomain in a new tab', () => {
+    const links = pages.flatMap(
+      (page) => read(page).match(/<a\s[^>]*href="https?:\/\/[^"]*"[^>]*>/g) ?? [],
+    );
+    expect(links.length).toBeGreaterThan(0);
+    expect(
+      links.filter(
+        (link) => !/\starget="_blank"/.test(link) || !/\srel="[^"]*\bnoopener\b[^"]*"/.test(link),
+      ),
+    ).toEqual([]);
+  });
+
   it('links mermaid-lint, the npm scope and the GitHub org', () => {
     const hrefs = new Set(attributes(home, 'href'));
     expect(hrefs).toContain('https://mermaidlint.com/');
@@ -156,7 +168,7 @@ describe('the home page', () => {
     expect(line).toMatch(/Built with/);
     expect(line).toMatch(/<\/a>\.\s*<\/p>/);
     for (const { name, href } of site.builtWith)
-      expect(line).toContain(`<a href="${href}">${name}</a>`);
+      expect(line).toContain(`<a href="${href}" target="_blank" rel="noopener">${name}</a>`);
   });
 
   it('publishes no email address', () => {
@@ -229,8 +241,8 @@ describe('llms.txt', () => {
   it('lists every project under its kind, with its home, source and npm package', () => {
     const between = (from: string, to: string) =>
       llms.slice(llms.indexOf(from), llms.indexOf(to, llms.indexOf(from)));
-    const packages = between('## Packages', '## Starters');
-    const starters = between('## Starters', '## Related');
+    const packages = between('## Packages', '## Starter templates');
+    const starters = between('## Starter templates', '## Related');
     for (const project of projects) {
       const part = project.kind === 'package' ? packages : starters;
       expect(part).toContain(`- [${project.name}](${project.home.href}): ${project.summary}`);
