@@ -19,6 +19,8 @@ export const site = {
     name: 'mermaid-lint',
     href: 'https://mermaidlint.com/',
     repo: 'https://github.com/jasonworden/mermaid-lint',
+    /** Its npm org: the CLI, editor, Prettier, markdownlint and AI tool packages. */
+    npm: 'https://www.npmjs.com/org/mermaid-lint',
     llms: 'https://mermaidlint.com/llms.txt',
     summary:
       'A linter and formatter for Mermaid. It catches diagrams that parse but render wrong, in the CLI, your editor, Prettier, markdownlint and AI tools.',
