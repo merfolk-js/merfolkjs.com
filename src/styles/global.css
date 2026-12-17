@@ -265,7 +265,7 @@ h3 {
   margin-top: auto;
   padding-top: 1.25rem;
 }
-/* A card's links: its docs or demo as a tinted pill, then npm and GitHub as icon buttons. */
+/* A card's links: its docs or demo as a tinted pill, then GitHub and npm as icon buttons. */
 .card-links a {
   display: inline-flex;
   align-items: center;

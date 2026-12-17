@@ -26,8 +26,14 @@ const { project } = Astro.props;
       </a>
     </li>
     <li>
-      {/* npm and GitHub as icons on the right, named for screen readers and in a tooltip. */}
+      {/* GitHub and npm as icons on the right, named for screen readers and in a tooltip. */}
       <ul class="card-more">
+        <li>
+          <a href={project.repo} title="GitHub" {...newTab}>
+            <Icon set="simple" name="github" />
+            <span class="visually-hidden">GitHub: {project.name}</span>
+          </a>
+        </li>
         {project.pkg && (
           <li>
             <a href={`https://www.npmjs.com/package/${project.pkg}`} title="npm" {...newTab}>
@@ -36,12 +42,6 @@ const { project } = Astro.props;
             </a>
           </li>
         )}
-        <li>
-          <a href={project.repo} title="GitHub" {...newTab}>
-            <Icon set="simple" name="github" />
-            <span class="visually-hidden">GitHub: {project.name}</span>
-          </a>
-        </li>
       </ul>
     </li>
   </ul>
