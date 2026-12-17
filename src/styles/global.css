@@ -353,6 +353,19 @@ h3 {
   flex-wrap: wrap;
   gap: 0.5rem 1.25rem;
 }
+/* Like the cards' npm and GitHub links: an icon and quiet text, teal on hover. inline-flex also
+   drops the spaces Prettier's wrapping leaves around the text. */
+.footer-links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4em;
+  color: var(--mf-muted);
+  font-weight: 500;
+  text-decoration: none;
+}
+.footer-links a:where(:hover) {
+  color: var(--mf-teal-text);
+}
 
 /* The footer's "Built with" line, on a row of its own under the rest. */
 /* The bottom row: what the site is built with on the left, who made it on the right. */

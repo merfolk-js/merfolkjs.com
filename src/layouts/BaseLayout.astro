@@ -237,17 +237,22 @@ const ogImage = new URL(site.ogImage.path, Astro.site).href;
         </div>
         <ul class="footer-links">
           <li>
-            <a href={site.github} {...newTab} set:text="GitHub" />
+            <a href={site.github} {...newTab}>
+              <Icon set="simple" name="github" size="1rem" />
+              GitHub
+            </a>
           </li>
           <li>
-            <a href={site.npm} {...newTab} set:text="npm" />
+            <a href={site.npm} {...newTab}>
+              <Icon set="simple" name="npm" size="1rem" />
+              npm
+            </a>
           </li>
           <li>
-            <a
-              href="https://github.com/merfolk-js/merfolkjs.com"
-              {...newTab}
-              set:text="Site source"
-            />
+            <a href="https://github.com/merfolk-js/merfolkjs.com" {...newTab}>
+              <Icon set="lucide" name="code-xml" size="1rem" />
+              Site source
+            </a>
           </li>
         </ul>
         <div class="footer-credits">
