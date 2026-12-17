@@ -42,6 +42,24 @@ only ever sees changes that passed.
 `wrangler.jsonc` turns off the `workers.dev` address and preview URLs, so the site lives only on
 its own domain.
 
+## Google Search Console
+
+Search Console shows which pages Google has indexed and lets you ask it to crawl a page again.
+The site doesn't need it to build or deploy.
+
+As of 2026-12-17 there is no property for this site yet. When it exists, update this paragraph.
+
+1. **Add a Domain property** for `merfolkjs.com`, not a URL-prefix property: one Domain property
+   covers the apex and `www.`.
+2. **Verify it with a DNS TXT record** in the `merfolkjs.com` zone on Cloudflare. Search Console
+   offers to add the record through Cloudflare itself. Keep the record: deleting it drops the
+   verification.
+3. **Submit the sitemap**, `https://merfolkjs.com/sitemap-index.xml`. `@astrojs/sitemap` writes it
+   at build time, and `public/robots.txt` names it too.
+4. **Request indexing** for `https://merfolkjs.com/` with URL Inspection.
+
+Search Console only reports what Google has crawled, typically a few days behind a deploy.
+
 ## After merging
 
 Workers Builds builds the merge commit and posts a check run on it. After a merge:
