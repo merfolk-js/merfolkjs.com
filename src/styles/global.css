@@ -112,6 +112,7 @@ h3 {
 .site-header ul,
 .footer-links,
 .card-links,
+.card-more,
 .cards {
   margin: 0;
   padding: 0;
@@ -259,12 +260,52 @@ h3 {
 .card-links {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.5rem 1.25rem;
+  align-items: center;
+  gap: 0.6rem 1rem;
   margin-top: auto;
   padding-top: 1.25rem;
 }
-.card-primary {
+.card-more {
+  display: flex;
+  gap: 0.9rem;
+}
+/* A card's links: its docs or demo as a tinted pill, then quiet GitHub and npm links with logos. */
+.card-links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35em;
+  color: var(--mf-muted);
+  font-size: 0.9375rem;
+  font-weight: 500;
+  text-decoration: none;
+}
+.card-links a:where(:hover) {
+  color: var(--mf-ink);
+}
+.card-links .card-primary {
+  padding: 0.35rem 0.55rem 0.35rem 0.8rem;
+  border: 1px solid color-mix(in srgb, var(--mf-teal-text) 40%, transparent);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--mf-teal-text) 12%, transparent);
+  color: var(--mf-teal-text);
   font-weight: 600;
+}
+.card-links .card-primary:hover {
+  border-color: var(--mf-teal-text);
+  background: color-mix(in srgb, var(--mf-teal-text) 22%, transparent);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .card-links a {
+    transition:
+      color 0.15s ease,
+      background-color 0.15s ease;
+  }
+  .card-primary .icon {
+    transition: transform 0.15s ease;
+  }
+  .card-primary:hover .icon {
+    transform: translate(2px, -2px);
+  }
 }
 .sibling {
   max-width: 48rem;

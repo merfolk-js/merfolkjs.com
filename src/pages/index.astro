@@ -2,6 +2,7 @@
 import { MermaidDiagram } from '@merfolk-js/astro-mermaid-kit/components';
 import BrandName from '../components/BrandName.astro';
 import HeroMark from '../components/HeroMark.astro';
+import Icon from '../components/Icon.astro';
 import ProjectCard from '../components/ProjectCard.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { projects } from '../projects';
@@ -91,10 +92,12 @@ const family = `flowchart TD
         <li>
           <a class="card-primary" href={site.mermaidLint.href} {...newTab}>
             mermaidlint.com
+            <Icon set="lucide" name="arrow-up-right" size="1rem" />
           </a>
         </li>
         <li>
           <a href={site.mermaidLint.repo} {...newTab}>
+            <Icon set="simple" name="github" size="1rem" />
             GitHub<span class="visually-hidden">: mermaid-lint</span>
           </a>
         </li>

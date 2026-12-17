@@ -2,6 +2,7 @@
 import type { Project } from '../projects';
 import { newTab } from '../site';
 import BrandName from './BrandName.astro';
+import Icon from './Icon.astro';
 
 interface Props {
   project: Project;
@@ -21,19 +22,27 @@ const { project } = Astro.props;
       <a class="card-primary" href={project.home.href} {...newTab}>
         {project.home.label}
         <span class="visually-hidden">: {project.name}</span>
+        <Icon set="lucide" name="arrow-up-right" size="1rem" />
       </a>
     </li>
-    {project.pkg && (
-      <li>
-        <a href={`https://www.npmjs.com/package/${project.pkg}`} {...newTab}>
-          npm<span class="visually-hidden">: {project.pkg}</span>
-        </a>
-      </li>
-    )}
     <li>
-      <a href={project.repo} {...newTab}>
-        GitHub<span class="visually-hidden">: {project.name}</span>
-      </a>
+      {/* npm and GitHub wrap together, so neither ends up alone on a line. */}
+      <ul class="card-more">
+        {project.pkg && (
+          <li>
+            <a href={`https://www.npmjs.com/package/${project.pkg}`} {...newTab}>
+              <Icon set="simple" name="npm" size="1rem" />
+              npm<span class="visually-hidden">: {project.pkg}</span>
+            </a>
+          </li>
+        )}
+        <li>
+          <a href={project.repo} {...newTab}>
+            <Icon set="simple" name="github" size="1rem" />
+            GitHub<span class="visually-hidden">: {project.name}</span>
+          </a>
+        </li>
+      </ul>
     </li>
   </ul>
 </li>
