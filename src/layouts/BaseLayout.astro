@@ -159,13 +159,13 @@ const ogImage = new URL(site.ogImage.path, Astro.site).href;
               </a>
             </li>
             <li>
-              <a class="icon-link" href={site.github} aria-label="merfolk-js on GitHub" {...newTab}>
-                <Icon set="simple" name="github" />
+              <a class="icon-link" href={site.npm} aria-label="merfolk-js on npm" {...newTab}>
+                <Icon set="simple" name="npm" />
               </a>
             </li>
             <li>
-              <a class="icon-link" href={site.npm} aria-label="merfolk-js on npm" {...newTab}>
-                <Icon set="simple" name="npm" />
+              <a class="icon-link" href={site.github} aria-label="merfolk-js on GitHub" {...newTab}>
+                <Icon set="simple" name="github" />
               </a>
             </li>
             {/* A setting, not a link: a rule sets it apart from the links before it. */}
@@ -237,15 +237,15 @@ const ogImage = new URL(site.ogImage.path, Astro.site).href;
         </div>
         <ul class="footer-links">
           <li>
-            <a href={site.github} {...newTab}>
-              <Icon set="simple" name="github" size="1rem" />
-              GitHub
-            </a>
-          </li>
-          <li>
             <a href={site.npm} {...newTab}>
               <Icon set="simple" name="npm" size="1rem" />
               npm
+            </a>
+          </li>
+          <li>
+            <a href={site.github} {...newTab}>
+              <Icon set="simple" name="github" size="1rem" />
+              GitHub
             </a>
           </li>
           <li>

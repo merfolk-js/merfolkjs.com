@@ -232,7 +232,9 @@ h3 {
 /* Project cards */
 .cards {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr));
+  /* auto-fit drops empty columns, so a section's cards fill its width and line up with the
+     mermaid-lint card below. */
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr));
   gap: 1.25rem;
 }
 .card,
@@ -265,7 +267,7 @@ h3 {
   margin-top: auto;
   padding-top: 1.25rem;
 }
-/* A card's links: its docs or demo as a tinted pill, then GitHub and npm as icon buttons. */
+/* A card's links: its docs or demo as a tinted pill, then npm and GitHub as icon buttons. */
 .card-links a {
   display: inline-flex;
   align-items: center;
@@ -314,13 +316,12 @@ h3 {
     transform: translate(2px, -2px);
   }
 }
-.sibling {
-  max-width: 48rem;
-}
 .sibling h2 {
   font-size: 1.5rem;
 }
+/* The card is full width, like the card grids above it; its text keeps a readable line length. */
 .sibling p {
+  max-width: 65ch;
   margin: 0;
 }
 
