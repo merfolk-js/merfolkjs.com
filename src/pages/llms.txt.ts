@@ -34,6 +34,7 @@ export const text = [
   '## Related',
   '',
   `- [${lint.name}](${lint.href}): ${lint.summary}`,
+  `  npm: the @mermaid-lint packages (${lint.npm})`,
   `  Source: ${lint.repo}`,
   `  llms.txt: ${lint.llms}`,
   '',

@@ -121,6 +121,7 @@ describe('the home page', () => {
   it('links mermaid-lint, the npm scope and the GitHub org', () => {
     const hrefs = new Set(attributes(home, 'href'));
     expect(hrefs).toContain('https://mermaidlint.com/');
+    expect(hrefs).toContain('https://www.npmjs.com/org/mermaid-lint');
     expect(hrefs).toContain('https://www.npmjs.com/org/merfolk-js');
     expect(hrefs).toContain('https://github.com/merfolk-js');
   });
