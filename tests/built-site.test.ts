@@ -175,6 +175,13 @@ describe('the home page', () => {
       expect(line).toContain(`<a href="${href}" target="_blank" rel="noopener">${name}</a>`);
   });
 
+  it('credits its maker in the footer, linked to their GitHub', () => {
+    const footer = home.match(/<footer[\s\S]*?<\/footer>/)?.[0] ?? '';
+    expect(footer).toContain(
+      `Made by <a href="${site.author.href}" target="_blank" rel="noopener">${site.author.name}</a>.`,
+    );
+  });
+
   it('publishes no email address', () => {
     for (const page of pages) expect(read(page)).not.toMatch(/mailto:|@[a-z0-9-]+\.[a-z]{2,}\b/i);
   });

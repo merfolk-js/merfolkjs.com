@@ -237,19 +237,17 @@ const ogImage = new URL(site.ogImage.path, Astro.site).href;
         </div>
         <ul class="footer-links">
           <li>
-            <a href={site.github} {...newTab}>
-              GitHub
-            </a>
+            <a href={site.github} {...newTab} set:text="GitHub" />
           </li>
           <li>
-            <a href={site.npm} {...newTab}>
-              npm
-            </a>
+            <a href={site.npm} {...newTab} set:text="npm" />
           </li>
           <li>
-            <a href="https://github.com/merfolk-js/merfolkjs.com" {...newTab}>
-              Site source
-            </a>
+            <a
+              href="https://github.com/merfolk-js/merfolkjs.com"
+              {...newTab}
+              set:text="Site source"
+            />
           </li>
         </ul>
         <p class="built-with">
@@ -260,7 +258,8 @@ const ogImage = new URL(site.ogImage.path, Astro.site).href;
             ) : (
               value
             ),
-          )}
+          )}{' '}
+          Made by <a href={site.author.href} {...newTab} set:text={site.author.name} />.
         </p>
       </div>
     </footer>
