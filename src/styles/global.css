@@ -167,7 +167,7 @@ h3 {
 }
 .button {
   display: inline-block;
-  padding: 0.7rem 1.4rem;
+  padding: 0.7rem 1.6rem;
   border: 2px solid transparent;
   border-radius: 999px;
   font-family: var(--font-display);
@@ -280,6 +280,9 @@ h3 {
 .card-more {
   display: flex;
   gap: 0.25rem;
+  /* The icons sit 0.5rem inside their round hover areas; this lines the last icon up with the
+     card's text edge, and its hover circle reaches into the card's padding. */
+  margin-right: -0.5rem;
 }
 .card-more a {
   justify-content: center;
@@ -292,11 +295,19 @@ h3 {
   color: var(--mf-ink);
 }
 .card-links .card-primary {
-  padding: 0.35rem 0.55rem 0.35rem 0.8rem;
+  /* A pill's text stays clear of its rounded ends: about half its height on each side. The arrow
+     icon draws inside a 24-unit box with about 5px spare on each side at this size, so the gap
+     before it and the padding after it are less, and the arrow sits as close to the text and the
+     end as the text does to the other end. */
+  gap: 0.15em;
+  padding: 0.4rem 0.8rem 0.4rem 1.05rem;
   border: 1px solid color-mix(in srgb, var(--mf-teal-text) 40%, transparent);
   border-radius: 999px;
   background: color-mix(in srgb, var(--mf-teal-text) 12%, transparent);
   color: var(--mf-teal-text);
+  /* Round buttons use the rounded display face, like the hero's. */
+  font-family: var(--font-display);
+  font-size: 1rem;
   font-weight: 600;
 }
 .card-links .card-primary:hover {
