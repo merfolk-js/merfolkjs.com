@@ -47,7 +47,8 @@ its own domain.
 Search Console shows which pages Google has indexed and lets you ask it to crawl a page again.
 The site doesn't need it to build or deploy.
 
-As of 2026-12-17 there is no property for this site yet. When it exists, update this paragraph.
+The site has a Domain property, `sc-domain:merfolkjs.com`, set up on 2026-12-17 with the steps
+below.
 
 1. **Add a Domain property** for `merfolkjs.com`, not a URL-prefix property: one Domain property
    covers the apex and `www.`.
