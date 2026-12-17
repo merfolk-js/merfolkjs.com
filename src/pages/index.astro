@@ -96,10 +96,14 @@ const family = `flowchart TD
           </a>
         </li>
         <li>
-          <a href={site.mermaidLint.repo} {...newTab}>
-            <Icon set="simple" name="github" size="1rem" />
-            GitHub<span class="visually-hidden">: mermaid-lint</span>
-          </a>
+          <ul class="card-more">
+            <li>
+              <a href={site.mermaidLint.repo} title="GitHub" {...newTab}>
+                <Icon set="simple" name="github" />
+                <span class="visually-hidden">GitHub: mermaid-lint</span>
+              </a>
+            </li>
+          </ul>
         </li>
       </ul>
     </div>

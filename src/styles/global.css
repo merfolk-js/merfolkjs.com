@@ -259,17 +259,13 @@ h3 {
 }
 .card-links {
   display: flex;
-  flex-wrap: wrap;
   align-items: center;
-  gap: 0.6rem 1rem;
+  justify-content: space-between;
+  gap: 0.75rem;
   margin-top: auto;
   padding-top: 1.25rem;
 }
-.card-more {
-  display: flex;
-  gap: 0.9rem;
-}
-/* A card's links: its docs or demo as a tinted pill, then quiet GitHub and npm links with logos. */
+/* A card's links: its docs or demo as a tinted pill, then npm and GitHub as icon buttons. */
 .card-links a {
   display: inline-flex;
   align-items: center;
@@ -279,7 +275,18 @@ h3 {
   font-weight: 500;
   text-decoration: none;
 }
-.card-links a:where(:hover) {
+.card-more {
+  display: flex;
+  gap: 0.25rem;
+}
+.card-more a {
+  justify-content: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 999px;
+}
+.card-more a:where(:hover) {
+  background: var(--mf-line);
   color: var(--mf-ink);
 }
 .card-links .card-primary {
