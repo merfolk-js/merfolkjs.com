@@ -314,20 +314,28 @@ h3 {
 }
 
 /* The footer's "Built with" line, on a row of its own under the rest. */
-.built-with {
+/* The bottom row: what the site is built with on the left, who made it on the right. */
+.footer-credits {
+  display: flex;
   flex-basis: 100%;
-  margin: 0;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.5rem 2rem;
   padding-top: 1rem;
   border-top: 1px solid var(--mf-line);
+}
+.built-with,
+.made-by {
+  margin: 0;
   text-wrap: balance;
 }
-.built-with a {
+.footer-credits a {
   color: inherit;
   white-space: nowrap;
   text-decoration-color: color-mix(in srgb, currentcolor 45%, transparent);
   text-underline-offset: 0.2em;
 }
-.built-with a:hover {
+.footer-credits a:hover {
   color: var(--mf-teal-text);
   text-decoration-color: currentcolor;
 }

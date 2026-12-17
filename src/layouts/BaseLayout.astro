@@ -250,17 +250,21 @@ const ogImage = new URL(site.ogImage.path, Astro.site).href;
             />
           </li>
         </ul>
-        <p class="built-with">
-          Built with{' '}
-          {builtWith.map(({ type, value }) =>
-            type === 'element' ? (
-              <a href={creditHref(value)} {...newTab} set:text={value} />
-            ) : (
-              value
-            ),
-          )}{' '}
-          Made by <a href={site.author.href} {...newTab} set:text={site.author.name} />.
-        </p>
+        <div class="footer-credits">
+          <p class="built-with">
+            Built with{' '}
+            {builtWith.map(({ type, value }) =>
+              type === 'element' ? (
+                <a href={creditHref(value)} {...newTab} set:text={value} />
+              ) : (
+                value
+              ),
+            )}
+          </p>
+          <p class="made-by">
+            Made by <a href={site.author.href} {...newTab} set:text={site.author.name} />.
+          </p>
+        </div>
       </div>
     </footer>
   </body>
