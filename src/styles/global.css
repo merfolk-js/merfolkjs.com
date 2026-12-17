@@ -345,7 +345,7 @@ h3 {
   margin-top: 3rem;
   border-top: 1px solid var(--mf-line);
   color: var(--mf-muted);
-  font-size: 0.9375rem;
+  font-size: 0.875rem;
 }
 .footer-row {
   display: flex;
@@ -366,6 +366,10 @@ h3 {
 }
 .footer-about p {
   margin: 0;
+}
+/* One sentence to a line. */
+.footer-about p span {
+  display: block;
 }
 .footer-links {
   display: flex;

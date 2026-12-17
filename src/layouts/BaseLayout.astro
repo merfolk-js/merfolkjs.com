@@ -231,8 +231,8 @@ const ogImage = new URL(site.ogImage.path, Astro.site).href;
         <div class="footer-about">
           <img src="/mark.svg" alt="" width="32" height="32" />
           <p>
-            merfolk-js is open source, under the MIT licence. It is not affiliated with Mermaid or
-            Mermaid Chart.
+            <span>merfolk-js is open source, under the MIT licence.</span>
+            <span>It is not affiliated with Mermaid or Mermaid Chart.</span>
           </p>
         </div>
         <ul class="footer-links">
@@ -252,6 +252,12 @@ const ogImage = new URL(site.ogImage.path, Astro.site).href;
             <a href="https://github.com/merfolk-js/merfolkjs.com" {...newTab}>
               <Icon set="lucide" name="code-xml" size="1rem" />
               Site source
+            </a>
+          </li>
+          <li>
+            <a href="https://github.com/merfolk-js/merfolkjs.com/issues/new" {...newTab}>
+              <Icon set="lucide" name="bug" size="1rem" />
+              Report an issue
             </a>
           </li>
         </ul>

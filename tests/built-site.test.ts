@@ -183,6 +183,13 @@ describe('the home page', () => {
     );
   });
 
+  it('links a new issue on the site repo from the footer', () => {
+    const footer = home.match(/<footer[\s\S]*?<\/footer>/)?.[0] ?? '';
+    expect(footer).toMatch(
+      /<a href="https:\/\/github\.com\/merfolk-js\/merfolkjs\.com\/issues\/new" target="_blank" rel="noopener">\s*<svg[^>]*>[\s\S]*?<\/svg>\s*Report an issue\s*<\/a>/,
+    );
+  });
+
   it('publishes no email address', () => {
     for (const page of pages) expect(read(page)).not.toMatch(/mailto:|@[a-z0-9-]+\.[a-z]{2,}\b/i);
   });
