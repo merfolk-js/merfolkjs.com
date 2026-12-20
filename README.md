@@ -15,5 +15,9 @@ pnpm verify   # everything CI runs
 
 Cloudflare Workers Builds deploys each push to `main`: see [docs/deploying.md](docs/deploying.md).
 
+merfolk-js is created and maintained by [Jason Worden](https://github.com/jasonworden).
+Contributions are welcome: open an [issue](https://github.com/merfolk-js/merfolkjs.com/issues) or a
+pull request on this repo.
+
 The code is MIT licensed. The merfolk-js name and logos identify the project; see the brand
 guide's [terms](https://github.com/merfolk-js/brand/blob/main/BRAND.md#using-the-name-and-logos).
