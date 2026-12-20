@@ -16,15 +16,6 @@ export interface Project {
 
 export const projects: Project[] = [
   {
-    name: 'mermaid-lightbox',
-    kind: 'package',
-    pkg: '@merfolk-js/mermaid-lightbox',
-    summary:
-      'Click any rendered Mermaid diagram to open it full screen, then zoom and pan. Works on any page, with any framework.',
-    home: { href: 'https://mermaid-lightbox.merfolkjs.com/', label: 'Try the demo' },
-    repo: 'https://github.com/merfolk-js/mermaid-lightbox',
-  },
-  {
     name: 'astro-mermaid-kit',
     kind: 'package',
     pkg: '@merfolk-js/astro-mermaid-kit',
@@ -32,6 +23,15 @@ export const projects: Project[] = [
       'An Astro integration that turns mermaid fences into captioned figures, in light and dark, with the lightbox built in.',
     home: { href: 'https://astro.merfolkjs.com/', label: 'Read the docs' },
     repo: 'https://github.com/merfolk-js/astro-mermaid-kit',
+  },
+  {
+    name: 'mermaid-lightbox',
+    kind: 'package',
+    pkg: '@merfolk-js/mermaid-lightbox',
+    summary:
+      'Click any rendered Mermaid diagram to open it full screen, then zoom and pan. Works on any page, with any framework.',
+    home: { href: 'https://mermaid-lightbox.merfolkjs.com/', label: 'Try the demo' },
+    repo: 'https://github.com/merfolk-js/mermaid-lightbox',
   },
   {
     name: 'astro-mermaid-starter',
