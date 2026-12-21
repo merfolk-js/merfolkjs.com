@@ -36,29 +36,50 @@ Some things don't follow it:
   inside the target.
 
 A year target doesn't move. Bump it by hand when you want newer features, in the three places
-above. Stylelint then flags any `@supports` block whose feature the new target includes, so you
-know what to unwrap. Dependabot keeps browserslist and `baseline-browser-mapping`, the data it
+above. Stylelint then reports any exception comment that the new target makes unnecessary, so you
+know what to clean up. Dependabot keeps browserslist and `baseline-browser-mapping`, the data it
 reads the target from, current in its `browsers` group.
 
 ## A feature outside the target
 
 A feature that isn't in the target is fine to use if the page still works without it.
 
-**In CSS, put it inside `@supports`.** `plugin/use-baseline` accepts a feature inside an
-`@supports` block that tests for it, so no exception is needed, and browsers without it skip the
-block:
+**If a browser can just skip it, write it plainly.** A browser drops a declaration it doesn't
+understand and keeps the rest of the rule, so a property or value that only adds to the page needs
+no guard. `plugin/use-baseline` still flags it, so add a one-line exception that says what happens
+without it:
 
 ```css
-/* Outside the Baseline target: Chrome on Android reads it; the prefixed line covers Safari. */
-@supports (text-size-adjust: 100%) {
-  html {
-    text-size-adjust: 100%;
+html {
+  -webkit-text-size-adjust: 100%;
+  /* stylelint-disable-next-line plugin/use-baseline -- Limited availability; Chrome on Android reads it, and the prefixed line above covers Safari. */
+  text-size-adjust: 100%;
+}
+```
+
+Don't wrap a line like that in `@supports` just to quiet the lint: the browser skips it anyway, so
+the wrapper only adds CSS.
+
+**Use `@supports` when support changes what else the CSS says:** a different rule for browsers
+without the feature, declarations that only make sense together, or a new selector, since a browser
+that doesn't know a selector drops the whole rule. `plugin/use-baseline` accepts a feature inside an
+`@supports` block that tests for it. A see-through panel, for example, is only readable with the
+blur behind it:
+
+```css
+.panel {
+  background: white;
+}
+
+@supports (backdrop-filter: blur(8px)) {
+  .panel {
+    background: rgb(255 255 255 / 60%);
+    backdrop-filter: blur(8px);
   }
 }
 ```
 
-**Use an exception comment only when `@supports` can't test it safely**, and say what happens
-without the feature:
+The exception comment is also the answer when `@supports` can't test a feature safely:
 
 - A font name, such as `ui-monospace` in a `font-family` list: `@supports` accepts any name, so it
   can't tell, and a browser without it uses the next font in the list.
