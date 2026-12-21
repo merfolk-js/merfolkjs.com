@@ -12,7 +12,7 @@ const palette = definePalette({
 });
 
 export default defineConfig({
-  site: 'https://merfolkjs.com',
+  site: 'https://merfolk.jasonworden.com',
   // Astro 7's default ('jsx') drops whitespace at line breaks, which joins words in .astro prose.
   compressHTML: true,
   // Plain pages, each a folder with an index.html, so every URL ends in a slash. The Worker's

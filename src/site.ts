@@ -29,7 +29,7 @@ export const site = {
   builtWith: [
     { name: 'Astro', href: 'https://astro.build' },
     { name: 'Mermaid', href: 'https://mermaid.js.org' },
-    { name: 'astro-mermaid-kit', href: 'https://astro.merfolkjs.com' },
-    { name: 'mermaid-lightbox', href: 'https://mermaid-lightbox.merfolkjs.com' },
+    { name: 'astro-mermaid-kit', href: 'https://merfolk-astro.jasonworden.com' },
+    { name: 'mermaid-lightbox', href: 'https://merfolk-mermaid-lightbox.jasonworden.com' },
   ],
 };

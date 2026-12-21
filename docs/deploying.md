@@ -33,6 +33,11 @@ only ever sees changes that passed.
 4. **Domains.** `wrangler deploy` attaches the `routes` in `wrangler.jsonc` as custom domains:
    `merfolkjs.com` and `www.merfolkjs.com`. Cloudflare creates their DNS records (type `Worker`)
    and certificates, so don't edit those records by hand.
+   - **Temporary mirror:** `merfolk.jasonworden.com` is a third custom domain on the same Worker,
+     for corporate networks that block `merfolkjs.com` while it is newer than 30 days. Until it is
+     removed, the site's `site` URL and its links to the other merfolk-js sites use the
+     `merfolk-*.jasonworden.com` mirrors. Remove the route and switch the links back once
+     `merfolkjs.com` is old enough.
 5. **www redirect.** A redirect rule in the `merfolkjs.com` zone (**Rules > Redirect Rules**,
    "www.merfolkjs.com to apex") sends `http.host eq "www.merfolkjs.com"` to
    `concat("https://merfolkjs.com", http.request.uri.path)` with a `301`, keeping the query string.

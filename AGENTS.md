@@ -4,7 +4,7 @@ Guidance for AI agents and contributors working in this repository.
 
 ## What this is
 
-The merfolk-js homepage, <https://merfolkjs.com>: one Astro page (plus a 404 page and
+The merfolk-js homepage, <https://merfolk.jasonworden.com>: one Astro page (plus a 404 page and
 `/llms.txt`) with a pitch, a diagram of how the projects fit, a card per project and a footer. It
 is a plain Astro site, not Starlight, and adds no client JavaScript beyond astro-mermaid-kit's
 runtime and one inline script in `BaseLayout.astro`: the theme. It sets `data-theme` on `<html>`

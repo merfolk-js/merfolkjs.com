@@ -1,10 +1,10 @@
 # merfolkjs.com
 
-The homepage of [merfolk-js](https://github.com/merfolk-js), served at <https://merfolkjs.com>:
+The homepage of [merfolk-js](https://github.com/merfolk-js), served at <https://merfolk.jasonworden.com>:
 one page that introduces the org's Mermaid tools and links to each one's docs or demo.
 
 It is a plain [Astro](https://astro.build) site with no framework on the page. Its one diagram is
-drawn by the org's own [astro-mermaid-kit](https://astro.merfolkjs.com). Colours, type, logos,
+drawn by the org's own [astro-mermaid-kit](https://merfolk-astro.jasonworden.com). Colours, type, logos,
 favicons and the share card come from [merfolk-js/brand](https://github.com/merfolk-js/brand).
 
 ```bash
