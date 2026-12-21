@@ -17,13 +17,8 @@
 html {
   color-scheme: light dark;
   -webkit-text-size-adjust: 100%;
-}
-
-/* Outside the Baseline target: Chrome on Android reads it; the prefixed line covers Safari. */
-@supports (text-size-adjust: 100%) {
-  html {
-    text-size-adjust: 100%;
-  }
+  /* stylelint-disable-next-line plugin/use-baseline -- Limited availability; Chrome on Android reads it, and the prefixed line above covers Safari. */
+  text-size-adjust: 100%;
 }
 
 body {

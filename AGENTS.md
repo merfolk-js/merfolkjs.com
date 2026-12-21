@@ -58,8 +58,8 @@ Node 26 (`.node-version`) and pnpm 10.
   are for shapes only.
 - Keep `compressHTML: true` in `astro.config.ts`: Astro 7's default joins words in `.astro` prose.
 - **The browser support target is Baseline 2025.** `pnpm lint` flags CSS and JavaScript outside
-  it. In CSS, put such a feature inside `@supports`; use an exception comment only for what
-  `@supports` can't test safely. See [docs/browser-support.md](docs/browser-support.md).
+  it. In CSS, write a feature that a browser can skip as a plain declaration with a
+  one-line exception comment, and use `@supports` only when the CSS without it must differ. See [docs/browser-support.md](docs/browser-support.md).
 
 ## Deploying
 
