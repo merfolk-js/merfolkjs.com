@@ -184,6 +184,7 @@ h3 {
   color: var(--mf-bg);
 }
 .button.secondary {
+  background: var(--mf-bg);
   border-color: var(--mf-line);
   color: var(--mf-ink);
 }
