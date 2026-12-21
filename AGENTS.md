@@ -32,6 +32,7 @@ kit's `darkSelector` read it. It also closes the phone menu when one of its link
 - `tests/built-site.test.ts`: Vitest checks on `dist/`: internal links resolve, the diagram is
   built, meta tags, sitemap and robots.txt.
 - `wrangler.jsonc`: the Cloudflare Worker that serves `dist/` as static assets.
+- `docs/`: [deploying](docs/deploying.md) and [browser support](docs/browser-support.md).
 
 ## Commands
 
@@ -56,6 +57,9 @@ Node 26 (`.node-version`) and pnpm 10.
 - Text colours are the `--mf-*-text` tokens and `--mf-ink`/`--mf-muted`; the plain logo colours
   are for shapes only.
 - Keep `compressHTML: true` in `astro.config.ts`: Astro 7's default joins words in `.astro` prose.
+- **The browser support target is Baseline 2025.** `pnpm lint` flags CSS and JavaScript outside
+  it. In CSS, put such a feature inside `@supports`; use an exception comment only for what
+  `@supports` can't test safely. See [docs/browser-support.md](docs/browser-support.md).
 
 ## Deploying
 

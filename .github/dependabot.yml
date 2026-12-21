@@ -14,6 +14,9 @@ updates:
         patterns: [mermaid, '@merfolk-js/*']
       lint:
         patterns: ['eslint*', '@eslint/*', typescript-eslint, 'prettier*', 'stylelint*']
+      # The browser support target's data. See docs/browser-support.md.
+      browsers:
+        patterns: [browserslist, baseline-browser-mapping]
 
   - package-ecosystem: github-actions
     directory: /

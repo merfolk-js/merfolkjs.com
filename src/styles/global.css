@@ -17,7 +17,13 @@
 html {
   color-scheme: light dark;
   -webkit-text-size-adjust: 100%;
-  text-size-adjust: 100%;
+}
+
+/* Outside the Baseline target: Chrome on Android reads it; the prefixed line covers Safari. */
+@supports (text-size-adjust: 100%) {
+  html {
+    text-size-adjust: 100%;
+  }
 }
 
 body {
@@ -257,6 +263,7 @@ h3 {
 .card .pkg {
   margin-top: 0.25rem;
   color: var(--mf-muted);
+  /* stylelint-disable-next-line plugin/use-baseline -- Limited availability; @supports can't test a font name, and a browser without it uses the next one. */
   font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   font-size: 0.875rem;
 }
