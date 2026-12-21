@@ -220,16 +220,16 @@ describe('meta tags', () => {
   it('sets the title, description and canonical URL', () => {
     expect(home).toMatch(/<title>merfolk-js: tools for Mermaid diagrams<\/title>/);
     expect(meta('description')).toMatch(/^merfolk-js makes small, open-source tools/);
-    expect(home).toContain('<link rel="canonical" href="https://merfolkjs.com/"');
+    expect(home).toContain('<link rel="canonical" href="https://merfolk.jasonworden.com/"');
   });
 
   it('sets Open Graph and Twitter cards with the brand share image', () => {
-    expect(meta('og:url')).toBe('https://merfolkjs.com/');
-    expect(meta('og:image')).toBe('https://merfolkjs.com/og-card.png');
+    expect(meta('og:url')).toBe('https://merfolk.jasonworden.com/');
+    expect(meta('og:image')).toBe('https://merfolk.jasonworden.com/og-card.png');
     expect(meta('og:image:width')).toBe('1200');
     expect(meta('og:image:height')).toBe('630');
     expect(meta('twitter:card')).toBe('summary_large_image');
-    expect(meta('twitter:image')).toBe('https://merfolkjs.com/og-card.png');
+    expect(meta('twitter:image')).toBe('https://merfolk.jasonworden.com/og-card.png');
     expect(exists('og-card.png')).toBe(true);
   });
 
@@ -280,11 +280,13 @@ describe('llms.txt', () => {
 describe('sitemap and robots.txt', () => {
   it('lists the home page and not the 404 page', () => {
     const urls = [...read('sitemap-0.xml').matchAll(/<loc>([^<]*)<\/loc>/g)].map(([, url]) => url);
-    expect(urls).toEqual(['https://merfolkjs.com/']);
+    expect(urls).toEqual(['https://merfolk.jasonworden.com/']);
   });
 
   it('points crawlers at the sitemap', () => {
-    expect(read('robots.txt')).toContain('Sitemap: https://merfolkjs.com/sitemap-index.xml');
-    expect(read('sitemap-index.xml')).toContain('https://merfolkjs.com/sitemap-0.xml');
+    expect(read('robots.txt')).toContain(
+      'Sitemap: https://merfolk.jasonworden.com/sitemap-index.xml',
+    );
+    expect(read('sitemap-index.xml')).toContain('https://merfolk.jasonworden.com/sitemap-0.xml');
   });
 });
