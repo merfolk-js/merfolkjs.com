@@ -16,12 +16,12 @@ A browser older than the target still gets the page. It may miss what's newer th
 
 ## What follows the target
 
-| Where                                                    | What it does                                                                        |
-| -------------------------------------------------------- | ----------------------------------------------------------------------------------- |
-| `browserslist` in `package.json`                         | The query, `baseline 2025`. `pnpm exec browserslist` lists the browsers             |
-| `vite.build.target` in `astro.config.ts`                 | Read from the query. What Vite lowers JavaScript syntax and CSS to                  |
-| `plugin/use-baseline` (Stylelint)                        | Flags CSS features outside the target in `.css` files                               |
-| `baseline-js/use-baseline` (`eslint-plugin-baseline-js`) | Flags JavaScript features outside the target in `src/`, including `<script>` blocks |
+| Where                                                    | What it does                                                                                          |
+| -------------------------------------------------------- | ----------------------------------------------------------------------------------------------------- |
+| `browserslist` in `package.json`                         | The query, `baseline 2025`. `pnpm exec browserslist` lists the browsers                               |
+| `vite.build.target` in `astro.config.ts`                 | Read from the query. What Vite lowers and prefixes CSS for, and lowers `<script>` blocks' own code to |
+| `plugin/use-baseline` (Stylelint)                        | Flags CSS features outside the target in `.css` files                                                 |
+| `baseline-js/use-baseline` (`eslint-plugin-baseline-js`) | Flags JavaScript features outside the target in `src/`, including `<script>` blocks                   |
 
 `pnpm lint` runs both rules. `available: 2025` in `stylelint.config.mjs`, `BASELINE` in
 `eslint.config.mjs` and the query in `package.json` name the same target; change them together.
@@ -30,7 +30,7 @@ Some things don't follow it:
 
 - **Not linted:** `<style>` blocks in `.astro` files, because Stylelint reads only `.css` files;
   HTML elements and attributes; dependencies' code, such as astro-mermaid-kit's runtime, which
-  Vite only lowers syntax for; and code that runs in Node rather than a browser (config files,
+  ships as its authors built it; and code that runs in Node rather than a browser (config files,
   `tests/`). Of `src/`, only the theme script in `BaseLayout.astro` runs in visitors' browsers;
   the rest runs at build time, but it's checked too, so code that moves into a script is already
   inside the target.

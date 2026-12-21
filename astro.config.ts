@@ -29,9 +29,10 @@ export default defineConfig({
   ],
   vite: {
     build: {
-      // The browser support target (`browserslist` in package.json): what Vite lowers JavaScript
-      // syntax and CSS for. cssTarget follows it. Without it, Vite 7 builds for its own default,
-      // Baseline Widely available. See docs/browser-support.md.
+      // The browser support target (`browserslist` in package.json): what Vite lowers and prefixes
+      // CSS for (cssTarget follows it), and lowers the code written in `<script>` blocks to. Modules
+      // those scripts import are built for esnext whatever this says. See
+      // docs/browser-support.md.
       target: viteTargets(browserslist()),
     },
   },
