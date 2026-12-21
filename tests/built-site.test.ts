@@ -284,7 +284,9 @@ describe('sitemap and robots.txt', () => {
   });
 
   it('points crawlers at the sitemap', () => {
-    expect(read('robots.txt')).toContain('Sitemap: https://merfolk.jasonworden.com/sitemap-index.xml');
+    expect(read('robots.txt')).toContain(
+      'Sitemap: https://merfolk.jasonworden.com/sitemap-index.xml',
+    );
     expect(read('sitemap-index.xml')).toContain('https://merfolk.jasonworden.com/sitemap-0.xml');
   });
 });
