@@ -185,7 +185,7 @@ describe('the home page', () => {
   it('credits what the site is built with in the footer, each linked', () => {
     const footer = home.match(/<footer[\s\S]*?<\/footer>/)?.[0] ?? '';
     const line = footer.match(/<p class="built-with"[\s\S]*?<\/p>/)?.[0] ?? '';
-    expect(line).toMatch(/Built with/);
+    expect(line).toMatch(/Site built with/);
     expect(line).toMatch(/<\/a>\.\s*<\/p>/);
     for (const { name, href } of site.builtWith)
       expect(line).toContain(`<a href="${href}" target="_blank" rel="noopener">${name}</a>`);

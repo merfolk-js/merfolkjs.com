@@ -36,11 +36,10 @@ export const site = {
     summary:
       'A linter and formatter for Mermaid. It catches diagrams that parse but render wrong, in the CLI, your editor, Prettier, markdownlint and AI tools.',
   },
-  /** The footer's "Built with" line: what this site is made with. */
+  /** The footer's "Site built with" line: what this site is made with. Mermaid and the lightbox come
+   *  with astro-mermaid-kit, so the line stays short. */
   builtWith: [
     { name: 'Astro', href: 'https://astro.build' },
-    { name: 'Mermaid', href: 'https://mermaid.js.org' },
     { name: 'astro-mermaid-kit', href: 'https://merfolk-astro.jasonworden.com' },
-    { name: 'mermaid-lightbox', href: 'https://merfolk-mermaid-lightbox.jasonworden.com' },
   ],
 };
