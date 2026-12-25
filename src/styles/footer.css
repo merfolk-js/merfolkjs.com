@@ -413,7 +413,7 @@ svg.footer-name {
   width: fit-content;
 }
 
-/* Under the trees: the licence note and the links, then what the site is built with. */
+/* Under the trees: the licence note and the links, then what draws the site's diagrams. */
 .footer-bottom,
 .footer-last {
   display: flex;

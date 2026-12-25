@@ -1,23 +1,12 @@
 ---
 // The site's footer: dark water under a wave, in both themes, after jasonworden.com's. Two trees,
 // what merfolk-js is and the home page's sections, over the licence note, the links and the
-// "Site built with" line. Small diagram shapes rise beside it and the wave drifts into place, once,
+// "Diagrams drawn with" line. Small diagram shapes rise beside it and the wave drifts into place, once,
 // when it is first seen: the theme script in BaseLayout.astro sets data-seen on each
 // [data-play-once] element. Styled in src/styles/footer.css, which says how the trees are drawn.
 import { newTab, sections, site } from '../site';
 import Icon from './Icon.astro';
 import MermaidLintLogo from './MermaidLintLogo.astro';
-
-// "Astro and astro-mermaid-kit.", each name a link. The full stop is a part of its own:
-// written after the list in the markup, Prettier would put it on its own line, which adds a space.
-const builtWith = [
-  ...new Intl.ListFormat('en-GB', { type: 'conjunction' }).formatToParts(
-    site.builtWith.map(({ name }) => name),
-  ),
-  { type: 'literal', value: '.' },
-];
-/** The link for a name in the "Site built with" line. */
-const creditHref = (name: string) => site.builtWith.find((credit) => credit.name === name)?.href;
 
 // The wave's line starts early and ends late, so that it runs off both sides of its 64px tile. The
 // tile is taller than the 20px that shows: at 20px, a screen scaled to 125% draws a faint line
@@ -148,10 +137,12 @@ const rises = [
       </ul>
     </div>
     <p class="built-with">
-      Site built with{' '}
-      {builtWith.map(({ type, value }) =>
-        type === 'element' ? <a href={creditHref(value)} {...newTab} set:text={value} /> : value,
-      )}
+      Diagrams drawn with{' '}
+      {
+        // The link and its full stop are one expression: written as markup, Prettier puts each on a
+        // line of its own, which adds a space inside the link and before the full stop.
+        [<a href={site.drawnWith.href} {...newTab} set:text={site.drawnWith.name} />, '.']
+      }
     </p>
   </div>
 </footer>
