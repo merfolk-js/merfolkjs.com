@@ -9,7 +9,8 @@ The merfolk-js homepage, <https://merfolk.jasonworden.com>: one Astro page (plus
 is a plain Astro site, not Starlight, and adds no client JavaScript beyond astro-mermaid-kit's
 runtime and one inline script in `BaseLayout.astro`: the theme. It sets `data-theme` on `<html>`
 from the header's toggle (kept in `localStorage`) or else the system setting; `tokens.css` and the
-kit's `darkSelector` read it. It also closes the phone menu when one of its links is followed.
+kit's `darkSelector` read it. It also shows the other theme's icon while the pointer is over the
+toggle, and closes the phone menu when one of its links is followed.
 
 ## Layout
 
@@ -25,6 +26,8 @@ kit's `darkSelector` read it. It also closes the phone menu when one of its link
   instead) and footer (with the "Built with" line).
 - `src/components/HeroMark.astro`: the hero's drawing, the mark drawn in and animated in CSS only
   (after mermaidlint.com's hero); still under `prefers-reduced-motion`.
+- `src/components/ThemeToggle.astro`: the theme toggle, in the header and the phone menu: one drawing
+  that turns from a sun into a moon. Its icons' licences are in `THIRD-PARTY-LICENSES`.
 - `src/components/BrandName.astro`: a project name in Fredoka 600 with hyphens drawn as edges.
 - `src/styles/tokens.css`: copied unchanged from merfolk-js/brand. `global.css`: the page styles.
 - `public/`: the brand's favicon set, lockups, mark and dark share card (`og-card.png`), copied
