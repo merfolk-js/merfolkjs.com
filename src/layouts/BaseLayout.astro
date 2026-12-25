@@ -2,9 +2,11 @@
 import '@fontsource/fredoka/latin-600.css';
 import '../styles/tokens.css';
 import '../styles/global.css';
+import '../styles/footer.css';
 import Icon from '../components/Icon.astro';
+import SiteFooter from '../components/SiteFooter.astro';
 import ThemeToggle from '../components/ThemeToggle.astro';
-import { newTab, site } from '../site';
+import { newTab, sections, site } from '../site';
 
 interface Props {
   title?: string;
@@ -15,23 +17,6 @@ interface Props {
 
 const { title = site.title, description = site.description, noindex = false } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
-// The phone menu's links: the home page's sections, from any page (the 404 page too).
-const sections = [
-  { href: '/#fit', label: 'How the pieces fit' },
-  { href: '/#packages', label: 'Packages' },
-  { href: '/#starters', label: 'Starter templates' },
-  { href: '/#mermaid-lint', label: 'mermaid-lint' },
-];
-// "Astro, Mermaid, … and mermaid-lightbox.", each name a link. The full stop is a part of its own:
-// written after the list in the markup, Prettier would put it on its own line, which adds a space.
-const builtWith = [
-  ...new Intl.ListFormat('en-GB', { type: 'conjunction' }).formatToParts(
-    site.builtWith.map(({ name }) => name),
-  ),
-  { type: 'literal', value: '.' },
-];
-/** The link for a name in the footer's "Built with" line. */
-const creditHref = (name: string) => site.builtWith.find((credit) => credit.name === name)?.href;
 const ogImage = new URL(site.ogImage.path, Astro.site).href;
 ---
 
@@ -73,9 +58,10 @@ const ogImage = new URL(site.ogImage.path, Astro.site).href;
       The theme: the reader's choice from the toggle, kept in localStorage, or else the system
       setting, followed as it changes. It sets data-theme on <html> before first paint, which
       tokens.css reads for the page colours and astro-mermaid-kit's darkSelector for the diagrams.
-      It also shows the other theme's icon while the pointer is over the toggle, and closes the
-      phone menu when one of its links is followed. This and the kit's runtime are the only scripts
-      on the page.
+      It also shows the other theme's icon while the pointer is over the toggle, closes the phone
+      menu when one of its links is followed, and marks the footer's wave and shapes as seen when
+      they first show, which starts their one animation (footer.css). This and the kit's runtime
+      are the only scripts on the page.
     */}
     <script is:inline>
       (() => {
@@ -137,6 +123,24 @@ const ogImage = new URL(site.ogImage.path, Astro.site).href;
         };
         document.addEventListener('pointerenter', preview, true);
         document.addEventListener('pointerleave', preview, true);
+        // Each [data-play-once] element gets data-seen the first time it is in the window. The CSS
+        // that moves it is under [data-seen], so it plays then and never again.
+        const seen = new IntersectionObserver(
+          (entries) => {
+            for (const { isIntersecting, target } of entries) {
+              if (!isIntersecting) continue;
+              target.toggleAttribute('data-seen', true);
+              seen.unobserve(target);
+            }
+          },
+          // Touching the window's edge counts as intersecting, so without this a footer that starts
+          // exactly at the bottom of the window would play before any of it shows.
+          { rootMargin: '0px 0px -1px' },
+        );
+        document.addEventListener('DOMContentLoaded', () => {
+          for (const element of document.querySelectorAll('[data-play-once]'))
+            seen.observe(element);
+        });
       })();
     </script>
   </head>
@@ -227,57 +231,6 @@ const ogImage = new URL(site.ogImage.path, Astro.site).href;
     <main id="main">
       <slot />
     </main>
-    <footer class="site-footer">
-      <div class="wrap footer-row">
-        <div class="footer-about">
-          <img src="/mark.svg" alt="" width="32" height="32" />
-          <p>
-            <span>merfolk-js is open source, under the MIT licence.</span>
-            <span>It is not affiliated with Mermaid or Mermaid Chart.</span>
-          </p>
-        </div>
-        <ul class="footer-links">
-          <li>
-            <a href={site.npm} {...newTab}>
-              <Icon set="simple" name="npm" size="1rem" />
-              npm
-            </a>
-          </li>
-          <li>
-            <a href={site.github} {...newTab}>
-              <Icon set="simple" name="github" size="1rem" />
-              GitHub
-            </a>
-          </li>
-          <li>
-            <a href="https://github.com/merfolk-js/merfolkjs.com" {...newTab}>
-              <Icon set="lucide" name="code-xml" size="1rem" />
-              Site source
-            </a>
-          </li>
-          <li>
-            <a href="https://github.com/merfolk-js/merfolkjs.com/issues/new" {...newTab}>
-              <Icon set="lucide" name="bug" size="1rem" />
-              Report an issue
-            </a>
-          </li>
-        </ul>
-        <div class="footer-credits">
-          <p class="built-with">
-            Built with{' '}
-            {builtWith.map(({ type, value }) =>
-              type === 'element' ? (
-                <a href={creditHref(value)} {...newTab} set:text={value} />
-              ) : (
-                value
-              ),
-            )}
-          </p>
-          <p class="made-by">
-            Made by <a href={site.author.href} {...newTab} set:text={site.author.name} />.
-          </p>
-        </div>
-      </div>
-    </footer>
+    <SiteFooter />
   </body>
 </html>

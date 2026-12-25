@@ -168,9 +168,9 @@ describe('the home page', () => {
     expect(menu).toMatch(/aria-label="Menu"/);
     // Each section link points at a section on the home page.
     const ids = new Set(attributes(home, 'id'));
-    const sections = attributes(menu, 'href').filter((href) => href.startsWith('/#'));
-    expect(sections).toEqual(['/#fit', '/#packages', '/#starters', '/#mermaid-lint']);
-    expect(sections.filter((href) => !ids.has(href.slice(2)))).toEqual([]);
+    const links = attributes(menu, 'href').filter((href) => href.startsWith('/#'));
+    expect(links).toEqual(['/#fit', '/#packages', '/#starters', '/#mermaid-lint']);
+    expect(links.filter((href) => !ids.has(href.slice(2)))).toEqual([]);
     expect(menu).toContain('href="/llms.txt"');
     expect(menu).toMatch(/<button [^>]*data-theme-toggle/);
   });
@@ -182,20 +182,51 @@ describe('the home page', () => {
     );
   });
 
-  it('credits what the site is built with in the footer, each linked', () => {
+  it('says what merfolk-js is in the footer: its maker, the kit it is built with and mermaid-lint, each linked', () => {
     const footer = home.match(/<footer[\s\S]*?<\/footer>/)?.[0] ?? '';
-    const line = footer.match(/<p class="built-with"[\s\S]*?<\/p>/)?.[0] ?? '';
-    expect(line).toMatch(/Built with/);
-    expect(line).toMatch(/<\/a>\.\s*<\/p>/);
-    for (const { name, href } of site.builtWith)
-      expect(line).toContain(`<a href="${href}" target="_blank" rel="noopener">${name}</a>`);
+    const tree =
+      footer.match(/<ul [^>]*class="footer-tree footer-credits"[\s\S]*?<\/ul>/)?.[0] ?? '';
+    expect(footer).toMatch(/<p class="footer-root" id="footer-about">\s*merfolk-js is\s*<\/p>/);
+    expect(tree).toContain('aria-labelledby="footer-about"');
+    const credits = [...tree.matchAll(/<a href="([^"]*)" target="_blank" rel="noopener">/g)];
+    expect(credits.map(([, href]) => href)).toEqual([
+      site.author.href,
+      site.builtWith.href,
+      site.mermaidLint.href,
+    ]);
+    expect(tree).toMatch(
+      new RegExp(
+        `built with\\s*</span>\\s*<span class="footer-name">\\s*${site.builtWith.name}\\s*</span>`,
+      ),
+    );
+    // The tree has the one credit: no second line of them under it.
+    expect(footer).not.toMatch(/class="built-with"/);
+    expect(tree).toMatch(
+      new RegExp(
+        `made by\\s*</span>\\s*<span class="footer-name">\\s*${site.author.name}\\s*</span>`,
+      ),
+    );
+    expect(tree).toMatch(/<svg class="footer-name"[^>]*role="img" aria-label="mermaid-lint"/);
   });
 
-  it('credits its maker in the footer, linked to their GitHub', () => {
+  it("links each project's own site from the footer, not this page's sections", () => {
     const footer = home.match(/<footer[\s\S]*?<\/footer>/)?.[0] ?? '';
-    expect(footer).toContain(
-      `Made by <a href="${site.author.href}" target="_blank" rel="noopener">${site.author.name}</a>.`,
-    );
+    const nav = footer.match(/<nav [^>]*class="footer-nav"[\s\S]*?<\/nav>/)?.[0] ?? '';
+    expect(nav).toContain('aria-labelledby="footer-projects"');
+    expect(nav).toMatch(/<p class="footer-root" id="footer-projects">\s*Projects\s*<\/p>/);
+    expect(attributes(nav, 'href')).toEqual(projects.map(({ home }) => home.href));
+    for (const { name } of projects) expect(nav).toMatch(new RegExp(`>\\s*${name}\\s*</a>`));
+    expect(count(nav, /target="_blank" rel="noopener"/g)).toBe(projects.length);
+  });
+
+  it('draws the footer under a wave, with shapes that are hidden from assistive tech', () => {
+    const footer = home.match(/<footer[\s\S]*?<\/footer>/)?.[0] ?? '';
+    expect(footer).toMatch(/<div class="wave" aria-hidden="true" data-play-once>/);
+    expect(footer).toMatch(/<div class="bubbles" aria-hidden="true" data-play-once>/);
+    expect(count(footer, /<i class="bubble bubble-(circle|square|diamond)"/g)).toBe(8);
+    // The wave's pattern is named once on the page, or it would be drawn in another's colours.
+    expect(count(home, /\sid="footer-wave"/g)).toBe(1);
+    expect(footer).toContain('fill="url(#footer-wave)"');
   });
 
   it('links a new issue on the site repo from the footer', () => {

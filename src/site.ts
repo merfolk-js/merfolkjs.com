@@ -4,6 +4,16 @@
  */
 export const newTab = { target: '_blank', rel: 'noopener' } as const;
 
+/**
+ * The home page's sections, linked from any page (the 404 page too): the phone menu's links.
+ */
+export const sections = [
+  { href: '/#fit', label: 'How the pieces fit' },
+  { href: '/#packages', label: 'Packages' },
+  { href: '/#starters', label: 'Starter templates' },
+  { href: '/#mermaid-lint', label: 'mermaid-lint' },
+];
+
 export const site = {
   name: 'merfolk-js',
   title: 'merfolk-js: tools for Mermaid diagrams',
@@ -25,11 +35,7 @@ export const site = {
     summary:
       'A linter and formatter for Mermaid. It catches diagrams that parse but render wrong, in the CLI, your editor, Prettier, markdownlint and AI tools.',
   },
-  /** The footer's "Built with" line: what this site is made with. */
-  builtWith: [
-    { name: 'Astro', href: 'https://astro.build' },
-    { name: 'Mermaid', href: 'https://mermaid.js.org' },
-    { name: 'astro-mermaid-kit', href: 'https://merfolk-astro.jasonworden.com' },
-    { name: 'mermaid-lightbox', href: 'https://merfolk-mermaid-lightbox.jasonworden.com' },
-  ],
+  /** The footer's "built with" line: the one of these projects that this site uses. It draws the
+   *  diagram on the home page, with Mermaid and the lightbox that come with it. */
+  builtWith: { name: 'astro-mermaid-kit', href: 'https://merfolk-astro.jasonworden.com' },
 };
