@@ -1,8 +1,7 @@
 ---
 // The site's footer: dark water under a wave, in both themes, after jasonworden.com's. Two trees,
-// what merfolk-js is and the home page's sections, over the licence note, the links and the
-// "Diagrams drawn with" line. Small diagram shapes rise beside it and the wave drifts into place, once,
-// when it is first seen: the theme script in BaseLayout.astro sets data-seen on each
+// what merfolk-js is and the home page's sections, over the licence note and the links. Small
+// diagram shapes rise beside it and the wave drifts into place, once, when it is first seen: the theme script in BaseLayout.astro sets data-seen on each
 // [data-play-once] element. Styled in src/styles/footer.css, which says how the trees are drawn.
 import { newTab, sections, site } from '../site';
 import Icon from './Icon.astro';
@@ -76,9 +75,9 @@ const rises = [
           <span class="footer-lit"></span>
         </li>
         <li>
-          <a href="https://mermaid.js.org/" {...newTab}>
-            <span class="footer-role">built for</span>
-            <span class="footer-name">Mermaid</span>
+          <a href={site.builtWith.href} {...newTab}>
+            <span class="footer-role">built with</span>
+            <span class="footer-name">{site.builtWith.name}</span>
           </a>
           <span class="footer-lit"></span>
         </li>
@@ -136,13 +135,5 @@ const rises = [
         </li>
       </ul>
     </div>
-    <p class="built-with">
-      Diagrams drawn with{' '}
-      {
-        // The link and its full stop are one expression: written as markup, Prettier puts each on a
-        // line of its own, which adds a space inside the link and before the full stop.
-        [<a href={site.drawnWith.href} {...newTab} set:text={site.drawnWith.name} />, '.']
-      }
-    </p>
   </div>
 </footer>

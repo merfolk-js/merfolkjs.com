@@ -413,7 +413,7 @@ svg.footer-name {
   width: fit-content;
 }
 
-/* Under the trees: the licence note and the links, then what draws the site's diagrams. */
+/* Under the trees: the licence note and the links. */
 .footer-bottom,
 .footer-last {
   display: flex;
@@ -423,15 +423,11 @@ svg.footer-name {
 .footer-bottom {
   justify-content: space-between;
   gap: 1rem 3.5rem;
-}
-.footer-bottom,
-.built-with {
   color: var(--mf-muted);
   font-size: 0.8125rem;
   line-height: 1.5;
 }
-.footer-first,
-.built-with {
+.footer-first {
   margin: 0;
 }
 /* One sentence to a line. */
@@ -452,16 +448,6 @@ svg.footer-name {
   align-items: center;
   margin: -0.25rem;
   padding: 0.25rem;
-}
-.built-with {
-  margin-top: 1rem;
-  text-wrap: balance;
-}
-.built-with a {
-  white-space: nowrap;
-  text-decoration: underline;
-  text-decoration-color: color-mix(in srgb, currentcolor 45%, transparent);
-  text-underline-offset: 0.2em;
 }
 
 /* The trees side by side, and the last rows under them. */
@@ -488,11 +474,8 @@ svg.footer-name {
     font-size: 1.0625rem;
     line-height: 1.75rem;
   }
-  .footer-bottom,
-  .built-with {
-    grid-column: 1 / -1;
-  }
   .footer-bottom {
+    grid-column: 1 / -1;
     margin-top: 4rem;
   }
 }
@@ -593,9 +576,6 @@ svg.footer-name {
   }
   .footer-credits a:is(:hover, :focus-visible) .footer-role::before {
     border-left-color: var(--mf-pink-text);
-  }
-  .built-with a:hover {
-    text-decoration-color: currentcolor;
   }
 }
 

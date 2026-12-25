@@ -21,13 +21,13 @@ footer's wave and shapes when they first show, which starts their one animation.
 - `src/projects.ts`: the project cards. Add or change a project here; `kind` puts it under Packages or Starters.
 - `src/components/ProjectCard.astro`: one card. `Icon.astro`: an inlined Iconify icon (Simple Icons for logos, Lucide for UI).
 - `src/site.ts`: the site's name, description, links, share image, mermaid-lint, the home page's
-  sections (the phone menu's and the footer's links) and the footer's "Diagrams drawn with" credit.
+  sections (the phone menu's and the footer's links) and the footer's "built with" credit.
 - `src/layouts/BaseLayout.astro`: `<head>` (meta, Open Graph, Twitter, favicons) and header (the
   llms.txt button, GitHub and npm icons, theme toggle; on a phone, a menu button and popover pane
   instead).
 - `src/components/SiteFooter.astro`: the footer, dark water under a wave in both themes, after
   jasonworden.com's: a tree of what merfolk-js is, a tree of the home page's sections, then the
-  licence note, the links and the "Diagrams drawn with" line. `src/styles/footer.css` draws it and says how;
+  licence note and the links. `src/styles/footer.css` draws it and says how;
   `MermaidLintLogo.astro` is mermaid-lint's logo, inline so its name takes the footer's colours.
 - `src/components/HeroMark.astro`: the hero's drawing, the mark drawn in and animated in CSS only
   (after mermaidlint.com's hero); still under `prefers-reduced-motion`.

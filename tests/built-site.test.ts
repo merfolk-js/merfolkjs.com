@@ -182,16 +182,7 @@ describe('the home page', () => {
     );
   });
 
-  it('credits what draws the diagrams in the footer, linked', () => {
-    const footer = home.match(/<footer[\s\S]*?<\/footer>/)?.[0] ?? '';
-    const line = footer.match(/<p class="built-with"[\s\S]*?<\/p>/)?.[0] ?? '';
-    const { name, href } = site.drawnWith;
-    expect(line.replace(/\s+/g, ' ')).toContain(
-      `Diagrams drawn with <a href="${href}" target="_blank" rel="noopener">${name}</a>.`,
-    );
-  });
-
-  it('says what merfolk-js is in the footer: its maker, Mermaid and mermaid-lint, each linked', () => {
+  it('says what merfolk-js is in the footer: its maker, the kit it is built with and mermaid-lint, each linked', () => {
     const footer = home.match(/<footer[\s\S]*?<\/footer>/)?.[0] ?? '';
     const tree =
       footer.match(/<ul [^>]*class="footer-tree footer-credits"[\s\S]*?<\/ul>/)?.[0] ?? '';
@@ -200,9 +191,16 @@ describe('the home page', () => {
     const credits = [...tree.matchAll(/<a href="([^"]*)" target="_blank" rel="noopener">/g)];
     expect(credits.map(([, href]) => href)).toEqual([
       site.author.href,
-      'https://mermaid.js.org/',
+      site.builtWith.href,
       site.mermaidLint.href,
     ]);
+    expect(tree).toMatch(
+      new RegExp(
+        `built with\\s*</span>\\s*<span class="footer-name">\\s*${site.builtWith.name}\\s*</span>`,
+      ),
+    );
+    // The tree has the one credit: no second line of them under it.
+    expect(footer).not.toMatch(/class="built-with"/);
     expect(tree).toMatch(
       new RegExp(
         `made by\\s*</span>\\s*<span class="footer-name">\\s*${site.author.name}\\s*</span>`,
