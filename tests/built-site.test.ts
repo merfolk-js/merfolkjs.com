@@ -3,7 +3,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
 import { projects } from '../src/projects';
-import { site } from '../src/site';
+import { sections, site } from '../src/site';
 
 const dist = fileURLToPath(new URL('../dist/', import.meta.url));
 const read = (file: string) => fs.readFileSync(path.join(dist, file), 'utf8');
@@ -168,9 +168,9 @@ describe('the home page', () => {
     expect(menu).toMatch(/aria-label="Menu"/);
     // Each section link points at a section on the home page.
     const ids = new Set(attributes(home, 'id'));
-    const sections = attributes(menu, 'href').filter((href) => href.startsWith('/#'));
-    expect(sections).toEqual(['/#fit', '/#packages', '/#starters', '/#mermaid-lint']);
-    expect(sections.filter((href) => !ids.has(href.slice(2)))).toEqual([]);
+    const links = attributes(menu, 'href').filter((href) => href.startsWith('/#'));
+    expect(links).toEqual(['/#fit', '/#packages', '/#starters', '/#mermaid-lint']);
+    expect(links.filter((href) => !ids.has(href.slice(2)))).toEqual([]);
     expect(menu).toContain('href="/llms.txt"');
     expect(menu).toMatch(/<button [^>]*data-theme-toggle/);
   });
@@ -191,11 +191,44 @@ describe('the home page', () => {
       expect(line).toContain(`<a href="${href}" target="_blank" rel="noopener">${name}</a>`);
   });
 
-  it('credits its maker in the footer, linked to their GitHub', () => {
+  it('says what merfolk-js is in the footer: its maker, Mermaid and mermaid-lint, each linked', () => {
     const footer = home.match(/<footer[\s\S]*?<\/footer>/)?.[0] ?? '';
-    expect(footer).toContain(
-      `Made by <a href="${site.author.href}" target="_blank" rel="noopener">${site.author.name}</a>.`,
+    const tree =
+      footer.match(/<ul [^>]*class="footer-tree footer-credits"[\s\S]*?<\/ul>/)?.[0] ?? '';
+    expect(footer).toMatch(/<p class="footer-root" id="footer-about">\s*merfolk-js is\s*<\/p>/);
+    expect(tree).toContain('aria-labelledby="footer-about"');
+    const credits = [...tree.matchAll(/<a href="([^"]*)" target="_blank" rel="noopener">/g)];
+    expect(credits.map(([, href]) => href)).toEqual([
+      site.author.href,
+      'https://mermaid.js.org/',
+      site.mermaidLint.href,
+    ]);
+    expect(tree).toMatch(
+      new RegExp(
+        `made by\\s*</span>\\s*<span class="footer-name">\\s*${site.author.name}\\s*</span>`,
+      ),
     );
+    expect(tree).toMatch(/<svg class="footer-name"[^>]*role="img" aria-label="mermaid-lint"/);
+  });
+
+  it("links the home page's sections from the footer", () => {
+    const footer = home.match(/<footer[\s\S]*?<\/footer>/)?.[0] ?? '';
+    const nav = footer.match(/<nav [^>]*class="footer-nav"[\s\S]*?<\/nav>/)?.[0] ?? '';
+    expect(nav).toContain('aria-label="On this site"');
+    const ids = new Set(attributes(home, 'id'));
+    const links = attributes(nav, 'href');
+    expect(links).toEqual(['/', ...sections.map(({ href }) => href)]);
+    expect(links.slice(1).filter((href) => !ids.has(href.slice(2)))).toEqual([]);
+  });
+
+  it('draws the footer under a wave, with shapes that are hidden from assistive tech', () => {
+    const footer = home.match(/<footer[\s\S]*?<\/footer>/)?.[0] ?? '';
+    expect(footer).toMatch(/<div class="wave" aria-hidden="true" data-play-once>/);
+    expect(footer).toMatch(/<div class="bubbles" aria-hidden="true" data-play-once>/);
+    expect(count(footer, /<i class="bubble bubble-(circle|square|diamond)"/g)).toBe(8);
+    // The wave's pattern is named once on the page, or it would be drawn in another's colours.
+    expect(count(home, /\sid="footer-wave"/g)).toBe(1);
+    expect(footer).toContain('fill="url(#footer-wave)"');
   });
 
   it('links a new issue on the site repo from the footer', () => {

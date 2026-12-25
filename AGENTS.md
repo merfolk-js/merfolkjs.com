@@ -10,7 +10,8 @@ is a plain Astro site, not Starlight, and adds no client JavaScript beyond astro
 runtime and one inline script in `BaseLayout.astro`: the theme. It sets `data-theme` on `<html>`
 from the header's toggle (kept in `localStorage`) or else the system setting; `tokens.css` and the
 kit's `darkSelector` read it. It also shows the other theme's icon while the pointer is over the
-toggle, and closes the phone menu when one of its links is followed.
+toggle, closes the phone menu when one of its links is followed, and sets `data-seen` on the
+footer's wave and shapes when they first show, which starts their one animation.
 
 ## Layout
 
@@ -19,11 +20,15 @@ toggle, and closes the phone menu when one of its links is followed.
   project's `llms` field links its own site's llms.txt; set it only once that file is live.
 - `src/projects.ts`: the project cards. Add or change a project here; `kind` puts it under Packages or Starters.
 - `src/components/ProjectCard.astro`: one card. `Icon.astro`: an inlined Iconify icon (Simple Icons for logos, Lucide for UI).
-- `src/site.ts`: the site's name, description, links, share image, mermaid-lint and the footer's
-  "Built with" credits.
-- `src/layouts/BaseLayout.astro`: `<head>` (meta, Open Graph, Twitter, favicons), header (the
+- `src/site.ts`: the site's name, description, links, share image, mermaid-lint, the home page's
+  sections (the phone menu's and the footer's links) and the footer's "Built with" credits.
+- `src/layouts/BaseLayout.astro`: `<head>` (meta, Open Graph, Twitter, favicons) and header (the
   llms.txt button, GitHub and npm icons, theme toggle; on a phone, a menu button and popover pane
-  instead) and footer (with the "Built with" line).
+  instead).
+- `src/components/SiteFooter.astro`: the footer, dark water under a wave in both themes, after
+  jasonworden.com's: a tree of what merfolk-js is, a tree of the home page's sections, then the
+  licence note, the links and the "Built with" line. `src/styles/footer.css` draws it and says how;
+  `MermaidLintLogo.astro` is mermaid-lint's logo, inline so its name takes the footer's colours.
 - `src/components/HeroMark.astro`: the hero's drawing, the mark drawn in and animated in CSS only
   (after mermaidlint.com's hero); still under `prefers-reduced-motion`.
 - `src/components/ThemeToggle.astro`: the theme toggle, in the header and the phone menu: one drawing
@@ -59,6 +64,11 @@ Node 26 (`.node-version`) and pnpm 10.
 - Use the brand's files as they are. To update them, copy them again from merfolk-js/brand.
 - Text colours are the `--mf-*-text` tokens and `--mf-ink`/`--mf-muted`; the plain logo colours
   are for shapes only.
+- The footer's dark ground is for the end of the page only, always under its wave: never put it
+  behind content or between two sections. It sets the dark theme's text tokens again for itself,
+  so keep those equal to `tokens.css`. Its shapes must never be behind text: `footer.css` hides the
+  ones with no room beside the column, so change those widths if `--wrap` changes. Nothing else
+  on the page may keep moving, and the shapes stop under `prefers-reduced-motion`.
 - Keep `compressHTML: true` in `astro.config.ts`: Astro 7's default joins words in `.astro` prose.
 - **The browser support target is Baseline 2025.** `pnpm lint` flags CSS and JavaScript outside
   it. In CSS, write a feature that a browser can skip as a plain declaration with a
