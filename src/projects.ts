@@ -22,7 +22,7 @@ export const projects: Project[] = [
     summary:
       'An Astro integration that turns mermaid fences into captioned figures, in light and dark, with the lightbox built in.',
     home: { href: 'https://merfolk-astro.jasonworden.com/', label: 'Read the docs' },
-    repo: 'https://github.com/merfolk-js/astro-mermaid-kit',
+    repo: 'https://github.com/merfolk-js/mermaid-kit',
   },
   {
     name: 'mermaid-lightbox',
