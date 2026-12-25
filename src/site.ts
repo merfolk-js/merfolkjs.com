@@ -5,8 +5,7 @@
 export const newTab = { target: '_blank', rel: 'noopener' } as const;
 
 /**
- * The home page's sections, linked from any page (the 404 page too): the phone menu's links and
- * the footer's second tree.
+ * The home page's sections, linked from any page (the 404 page too): the phone menu's links.
  */
 export const sections = [
   { href: '/#fit', label: 'How the pieces fit' },

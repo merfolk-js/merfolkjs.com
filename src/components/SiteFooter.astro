@@ -1,9 +1,11 @@
 ---
 // The site's footer: dark water under a wave, in both themes, after jasonworden.com's. Two trees,
-// what merfolk-js is and the home page's sections, over the licence note and the links. Small
+// what merfolk-js is and its projects (each one's own site: links to this page's sections went
+// nowhere new), over the licence note and the links. Small
 // diagram shapes rise beside it and the wave drifts into place, once, when it is first seen: the theme script in BaseLayout.astro sets data-seen on each
 // [data-play-once] element. Styled in src/styles/footer.css, which says how the trees are drawn.
-import { newTab, sections, site } from '../site';
+import { projects } from '../projects';
+import { newTab, site } from '../site';
 import Icon from './Icon.astro';
 import MermaidLintLogo from './MermaidLintLogo.astro';
 
@@ -90,14 +92,16 @@ const rises = [
         </li>
       </ul>
     </div>
-    <nav aria-label="On this site" class="footer-nav">
-      <a class="footer-root" href="/">
-        Home
-      </a>
+    <nav aria-labelledby="footer-projects" class="footer-nav">
+      <p class="footer-root" id="footer-projects">
+        Projects
+      </p>
       <ul class="footer-tree" role="list">
-        {sections.map(({ href, label }) => (
+        {projects.map(({ name, home }) => (
           <li>
-            <a href={href}>{label}</a>
+            <a href={home.href} {...newTab}>
+              {name}
+            </a>
             <span class="footer-lit" />
           </li>
         ))}

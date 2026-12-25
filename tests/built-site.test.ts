@@ -3,7 +3,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
 import { projects } from '../src/projects';
-import { sections, site } from '../src/site';
+import { site } from '../src/site';
 
 const dist = fileURLToPath(new URL('../dist/', import.meta.url));
 const read = (file: string) => fs.readFileSync(path.join(dist, file), 'utf8');
@@ -209,14 +209,14 @@ describe('the home page', () => {
     expect(tree).toMatch(/<svg class="footer-name"[^>]*role="img" aria-label="mermaid-lint"/);
   });
 
-  it("links the home page's sections from the footer", () => {
+  it("links each project's own site from the footer, not this page's sections", () => {
     const footer = home.match(/<footer[\s\S]*?<\/footer>/)?.[0] ?? '';
     const nav = footer.match(/<nav [^>]*class="footer-nav"[\s\S]*?<\/nav>/)?.[0] ?? '';
-    expect(nav).toContain('aria-label="On this site"');
-    const ids = new Set(attributes(home, 'id'));
-    const links = attributes(nav, 'href');
-    expect(links).toEqual(['/', ...sections.map(({ href }) => href)]);
-    expect(links.slice(1).filter((href) => !ids.has(href.slice(2)))).toEqual([]);
+    expect(nav).toContain('aria-labelledby="footer-projects"');
+    expect(nav).toMatch(/<p class="footer-root" id="footer-projects">\s*Projects\s*<\/p>/);
+    expect(attributes(nav, 'href')).toEqual(projects.map(({ home }) => home.href));
+    for (const { name } of projects) expect(nav).toMatch(new RegExp(`>\\s*${name}\\s*</a>`));
+    expect(count(nav, /target="_blank" rel="noopener"/g)).toBe(projects.length);
   });
 
   it('draws the footer under a wave, with shapes that are hidden from assistive tech', () => {

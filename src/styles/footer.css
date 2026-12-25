@@ -125,13 +125,15 @@
 /* In a narrower window the column has no room beside it, so they go in the space the trees leave:
    five up the gap between the two, and three under the second, which is the shorter. --edge is
    from the footer's side to the column, and --gap the part of the space between the trees that a
-   shape's left edge may be in: it starts 26rem into the column, clear of the logo, and ends 14.5rem
-   from the column's far side, clear of the second tree, which is under 12rem wide. --at is how far
-   across it a shape is. In rem from the top, as the trees are; the last rows start 24.875rem down. */
+   shape's left edge may be in: it starts 26rem into the column, clear of the logo, and ends 18.75rem
+   from the column's far side, clear of the second tree, which is under 16rem wide (its longest
+   name is starlight-mermaid-starter). --at is how far across it a shape is. In rem from the top, as
+   the trees are; the last rows start 24.875rem down. Under 47.5rem the trees leave no gap, so
+   those five are hidden. */
 @container (45rem <= width < calc(68rem + 250px)) {
   .site-footer .bubbles {
     --edge: max(1.25rem, (100cqw - 68rem) / 2);
-    --gap: calc(100cqw - 2 * var(--edge) - 40.5rem);
+    --gap: calc(100cqw - 2 * var(--edge) - 44.75rem);
   }
   .site-footer .bubble {
     top: var(--top);
@@ -177,6 +179,13 @@
   }
 }
 
+@container (45rem <= width < 47.5rem) {
+  .site-footer
+    .bubble:is(:nth-child(1), :nth-child(3), :nth-child(4), :nth-child(5), :nth-child(8)) {
+    visibility: hidden;
+  }
+}
+
 /* Where one tree is under the other, five go to the right of the first, which leaves that side
    empty. The ones furthest in are level with its short labels, not its names. In rem from the top,
    as the tree is. */
@@ -204,7 +213,7 @@
     --right: 7cqw;
   }
   .site-footer .bubble:nth-child(5) {
-    --top: 13.75rem;
+    --top: 13.375rem;
     --right: 17cqw;
   }
   .site-footer .bubble:nth-child(4) {
@@ -404,7 +413,7 @@ svg.footer-name {
   height: 2.75rem;
 }
 
-/* The second tree: the home page's sections. */
+/* The second tree: the projects, each linked to its own site. */
 .footer-nav {
   font-weight: 600;
 }
