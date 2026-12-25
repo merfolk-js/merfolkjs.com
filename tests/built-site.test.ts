@@ -140,7 +140,22 @@ describe('the home page', () => {
     // The toggle is set apart from the links by a rule drawn on its list item.
     expect(header).toMatch(/<li class="theme-item"[^>]*>\s*<button [^>]*data-theme-toggle/);
     const links = header.match(/<nav class="header-links"[\s\S]*?<\/nav>/)?.[0] ?? '';
-    expect(count(links, /<svg [^>]*aria-hidden="true"/g)).toBe(5);
+    expect(count(links, /<svg [^>]*aria-hidden="true"/g)).toBe(4);
+  });
+
+  it('draws each theme toggle with masks of its own', () => {
+    // The header and the phone menu each have a toggle, and its icon is drawn with two masks: with
+    // the same ids, one copy would use the other's, which goes when that copy is hidden.
+    const toggles = home.match(/<button [^>]*data-theme-toggle[\s\S]*?<\/button>/g) ?? [];
+    expect(toggles).toHaveLength(2);
+    const ids = toggles.map((toggle) =>
+      [...toggle.matchAll(/<mask [^>]*?\bid="([^"]+)"/g)].map(([, id]) => id),
+    );
+    expect(new Set(ids.flat()).size).toBe(4);
+    toggles.forEach((toggle, i) => {
+      const used = [...toggle.matchAll(/mask="url\(#([^)]+)\)"/g)].map(([, id]) => id);
+      expect(used).toEqual(ids[i]);
+    });
   });
 
   it('has a phone menu: a button opening a popover of the sections, llms.txt and the theme', () => {

@@ -563,27 +563,20 @@ h3 {
   .menu-bottom .llms-link {
     margin: 0;
   }
-  .menu-bottom .theme-toggle:hover {
-    background: var(--mf-surface);
-    color: var(--mf-teal-text);
-  }
   /* Keep the page still behind an open menu. */
   body:has(.menu-pane:popover-open) {
     overflow: hidden;
   }
 }
 
-/* One logo and one toggle icon per theme, picked by data-theme, which the toggle sets. */
-.logo .logo-dark,
-.when-dark {
+/* One logo per theme, picked by data-theme, which the toggle sets. */
+.logo .logo-dark {
   display: none;
 }
-[data-theme='dark'] .logo .logo-light,
-[data-theme='dark'] .when-light {
+[data-theme='dark'] .logo .logo-light {
   display: none;
 }
-[data-theme='dark'] .logo .logo-dark,
-[data-theme='dark'] .when-dark {
+[data-theme='dark'] .logo .logo-dark {
   display: block;
 }
 

@@ -3,6 +3,7 @@ import '@fontsource/fredoka/latin-600.css';
 import '../styles/tokens.css';
 import '../styles/global.css';
 import Icon from '../components/Icon.astro';
+import ThemeToggle from '../components/ThemeToggle.astro';
 import { newTab, site } from '../site';
 
 interface Props {
@@ -72,8 +73,9 @@ const ogImage = new URL(site.ogImage.path, Astro.site).href;
       The theme: the reader's choice from the toggle, kept in localStorage, or else the system
       setting, followed as it changes. It sets data-theme on <html> before first paint, which
       tokens.css reads for the page colours and astro-mermaid-kit's darkSelector for the diagrams.
-      It also closes the phone menu when one of its links is followed. This and the kit's runtime
-      are the only scripts on the page.
+      It also shows the other theme's icon while the pointer is over the toggle, and closes the
+      phone menu when one of its links is followed. This and the kit's runtime are the only scripts
+      on the page.
     */}
     <script is:inline>
       (() => {
@@ -105,7 +107,8 @@ const ogImage = new URL(site.ogImage.path, Astro.site).href;
             document.getElementById('site-menu')?.hidePopover();
             return;
           }
-          if (!event.target.closest('[data-theme-toggle]')) return;
+          const toggle = event.target.closest('[data-theme-toggle]');
+          if (!toggle) return;
           const next = root.dataset.theme === 'dark' ? 'light' : 'dark';
           // A choice that matches the system clears the stored one, so the page follows the
           // system again from then on.
@@ -117,7 +120,23 @@ const ogImage = new URL(site.ogImage.path, Astro.site).href;
             // Storage blocked: the choice lasts until the page is left.
           }
           apply();
+          // The icon shown is now the new theme's own, and stays until the pointer has left and
+          // come back, or the click would look undone.
+          toggle.removeAttribute('data-preview');
         });
+        // The pointer over a toggle shows the other theme's icon (ThemeToggle.astro). These events
+        // don't bubble, so they're caught on the way down, for the button itself and not the icon
+        // in it. A touch has no hover: it would show the other icon during the tap.
+        const preview = (event) => {
+          if (!(event.target instanceof Element)) return;
+          if (!event.target.matches('[data-theme-toggle]')) return;
+          event.target.toggleAttribute(
+            'data-preview',
+            event.type === 'pointerenter' && event.pointerType !== 'touch',
+          );
+        };
+        document.addEventListener('pointerenter', preview, true);
+        document.addEventListener('pointerleave', preview, true);
       })();
     </script>
   </head>
@@ -170,16 +189,7 @@ const ogImage = new URL(site.ogImage.path, Astro.site).href;
             </li>
             {/* A setting, not a link: a rule sets it apart from the links before it. */}
             <li class="theme-item">
-              <button
-                class="icon-link theme-toggle"
-                type="button"
-                data-theme-toggle
-                aria-pressed="false"
-                aria-label="Dark mode"
-              >
-                <Icon set="lucide" name="moon" class="when-light" />
-                <Icon set="lucide" name="sun" class="when-dark" />
-              </button>
+              <ThemeToggle place="header" />
             </li>
           </ul>
         </nav>
@@ -209,16 +219,7 @@ const ogImage = new URL(site.ogImage.path, Astro.site).href;
               </svg>
               llms.txt
             </a>
-            <button
-              class="icon-link theme-toggle"
-              type="button"
-              data-theme-toggle
-              aria-pressed="false"
-              aria-label="Dark mode"
-            >
-              <Icon set="lucide" name="moon" class="when-light" />
-              <Icon set="lucide" name="sun" class="when-dark" />
-            </button>
+            <ThemeToggle place="menu" />
           </div>
         </nav>
       </div>
