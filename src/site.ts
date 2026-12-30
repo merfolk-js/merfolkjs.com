@@ -18,7 +18,7 @@ export const site = {
   name: 'merfolk-js',
   title: 'merfolk-js: tools for Mermaid diagrams',
   description:
-    'merfolk-js makes small, open-source tools for Mermaid diagrams: a click-to-zoom lightbox, an Astro integration, and Astro and Starlight starters.',
+    'merfolk-js makes small, open-source tools for Mermaid diagrams: kits for Astro, Starlight, VitePress and other sites, and Astro and Starlight starters.',
   github: 'https://github.com/merfolk-js',
   /** Who makes merfolk-js, credited in the footer. */
   author: { name: 'Jason Worden', href: 'https://jasonworden.com/' },

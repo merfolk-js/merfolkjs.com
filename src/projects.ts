@@ -22,16 +22,33 @@ export const projects: Project[] = [
     summary:
       'An Astro integration that turns mermaid fences into captioned figures, in light and dark, with the lightbox built in.',
     home: { href: 'https://merfolk-astro.jasonworden.com/', label: 'Read the docs' },
-    repo: 'https://github.com/merfolk-js/mermaid-kit',
+    repo: 'https://github.com/merfolk-js/mermaid-kit/tree/main/packages/astro-mermaid-kit',
   },
   {
-    name: 'mermaid-lightbox',
+    name: 'starlight-mermaid',
     kind: 'package',
-    pkg: '@merfolk-js/mermaid-lightbox',
+    pkg: '@merfolk-js/starlight-mermaid',
+    summary: 'A Starlight plugin that sets up astro-mermaid-kit for a docs site in one line.',
+    home: { href: 'https://merfolk-astro.jasonworden.com/starlight/', label: 'Read the docs' },
+    repo: 'https://github.com/merfolk-js/mermaid-kit/tree/main/packages/starlight-mermaid',
+  },
+  {
+    name: 'vitepress-mermaid-kit',
+    kind: 'package',
+    pkg: '@merfolk-js/vitepress-mermaid-kit',
     summary:
-      'Click any rendered Mermaid diagram to open it full screen, then zoom and pan. Works on any page, with any framework.',
-    home: { href: 'https://merfolk-mermaid-lightbox.jasonworden.com/', label: 'Try the demo' },
-    repo: 'https://github.com/merfolk-js/mermaid-lightbox',
+      'The same figures for a VitePress site: captions, light and dark, the lightbox and highlighted source.',
+    home: { href: 'https://merfolk-astro.jasonworden.com/vitepress/', label: 'Read the docs' },
+    repo: 'https://github.com/merfolk-js/mermaid-kit/tree/main/packages/vitepress-mermaid-kit',
+  },
+  {
+    name: 'mermaid-kit',
+    kind: 'package',
+    pkg: '@merfolk-js/mermaid-kit',
+    summary:
+      'What the other kits are built on, for a site made with any other tool: Markdown plugins, a browser runtime and a stylesheet.',
+    home: { href: 'https://merfolk-astro.jasonworden.com/outside-astro/', label: 'Read the docs' },
+    repo: 'https://github.com/merfolk-js/mermaid-kit/tree/main/packages/mermaid-kit',
   },
   {
     name: 'astro-mermaid-starter',

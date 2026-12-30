@@ -25,7 +25,7 @@ export const text = [
   '',
   `> ${site.description}`,
   '',
-  'Each tool works on its own, and each builds on the one before it: mermaid-lightbox zooms and pans any rendered diagram, astro-mermaid-kit turns Mermaid fences in an Astro site into figures with the lightbox built in, and the starters are new sites with the kit and mermaid-lint already set up.',
+  'Each kit turns Mermaid fences into figures with a lightbox built in. Use the one for your site: astro-mermaid-kit for Astro, starlight-mermaid for Starlight, vitepress-mermaid-kit for VitePress, and mermaid-kit, which the others are built on, for any other tool. The starters are new sites with a kit and mermaid-lint already set up.',
   '',
   section('Packages', 'package'),
   '',
