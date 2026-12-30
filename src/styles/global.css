@@ -233,9 +233,9 @@ h3 {
 /* Project cards */
 .cards {
   display: grid;
-  /* auto-fit drops empty columns, so a section's cards fill its width and line up with the
-     mermaid-lint card below. */
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr));
+  /* One column or two, never three, so an even number of cards fills the width and lines up with
+     the mermaid-lint card below. The 1.25rem is the gap. */
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, max(19rem, (100% - 1.25rem) / 2)), 1fr));
   gap: 1.25rem;
 }
 .card,

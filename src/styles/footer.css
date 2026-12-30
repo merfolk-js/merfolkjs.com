@@ -122,14 +122,13 @@
   }
 }
 
-/* In a narrower window the column has no room beside it, so they go in the space the trees leave:
-   five up the gap between the two, and three under the second, which is the shorter. --edge is
-   from the footer's side to the column, and --gap the part of the space between the trees that a
-   shape's left edge may be in: it starts 26rem into the column, clear of the logo, and ends 18.75rem
+/* In a narrower window the column has no room beside it, so five go up the gap between the trees
+   and the other three, with no room under the second tree, are hidden. --edge is from the
+   footer's side to the column, and --gap the part of the space between the trees that a shape's
+   left edge may be in: it starts 26rem into the column, clear of the logo, and ends 18.75rem
    from the column's far side, clear of the second tree, which is under 16rem wide (its longest
-   name is starlight-mermaid-starter). --at is how far across it a shape is. In rem from the top, as
-   the trees are; the last rows start 24.875rem down. Under 47.5rem the trees leave no gap, so
-   those five are hidden. */
+   name is starlight-mermaid-starter). --at is how far across it a shape is. In rem from the
+   top, as the trees are. Under 47.5rem the trees leave no gap, so those five are hidden. */
 @container (45rem <= width < calc(68rem + 250px)) {
   .site-footer .bubbles {
     --edge: max(1.25rem, (100cqw - 68rem) / 2);
@@ -137,9 +136,8 @@
   }
   .site-footer .bubble {
     top: var(--top);
-    right: var(--right, auto);
     bottom: auto;
-    left: var(--left, calc(var(--edge) + 26rem + var(--at) * var(--gap)));
+    left: calc(var(--edge) + 26rem + var(--at) * var(--gap));
     translate: none;
   }
   .site-footer .bubble:nth-child(3) {
@@ -163,19 +161,7 @@
     --at: 0.65;
   }
   .site-footer .bubble:is(:nth-child(2), :nth-child(6), :nth-child(7)) {
-    --left: auto;
-  }
-  .site-footer .bubble:nth-child(6) {
-    --top: 18.75rem;
-    --right: calc(var(--edge) + 6.5rem);
-  }
-  .site-footer .bubble:nth-child(7) {
-    --top: 20.25rem;
-    --right: calc(var(--edge) + 1.25rem);
-  }
-  .site-footer .bubble:nth-child(2) {
-    --top: 21.25rem;
-    --right: calc(var(--edge) + 10rem);
+    visibility: hidden;
   }
 }
 

@@ -115,7 +115,7 @@ describe('the home page', () => {
   });
 
   it("keeps the tagline's Mermaid link next to its colon", () => {
-    expect(home).toMatch(/>Mermaid<\/a>: a lightbox/);
+    expect(home).toMatch(/>Mermaid<\/a>: kits/);
   });
 
   it('links mermaid-lint, the npm scope and the GitHub org', () => {
